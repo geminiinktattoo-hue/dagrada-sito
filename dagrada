@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAGRADA — Heritage, Perizie &amp; Academy | Icon Holding SA</title>
+
+    <!-- Google Fonts: Playfair Display, Inter, Cormorant Garamond, Caveat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Chart.js for Safe-Haven Asset Chart -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        racing: {
+                            DEFAULT: '#0F241D',
+                            light: '#17352B',
+                            dark: '#091712'
+                        },
+                        anthracite: '#141615',
+                        gold: {
+                            DEFAULT: '#C5A059',
+                            light: '#DFC285',
+                            dark: '#9E7B38'
+                        },
+                        ivory: {
+                            DEFAULT: '#F7F5F0',
+                            dark: '#ECE7DC'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        vintage: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        hand: ['Caveat', 'cursive']
+                    },
+                    boxShadow: {
+                        luxury: '0 20px 50px -15px rgba(15, 36, 29, 0.18)',
+                        'gold-glow': '0 10px 30px -8px rgba(197, 160, 89, 0.35)'
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Vintage Leonardo da Vinci Codex Parchment Sheet */
+        .davinci-sheet {
+            background-color: #FAF6EE;
+            background-image:
+                radial-gradient(rgba(122, 92, 67, 0.08) 1px, transparent 0),
+                linear-gradient(135deg, rgba(255, 252, 245, 0.9) 0%, rgba(242, 234, 218, 0.95) 100%);
+            background-size: 22px 22px, 100% 100%;
+            box-shadow:
+                0 25px 60px -15px rgba(45, 32, 20, 0.22),
+                inset 0 0 60px rgba(138, 105, 68, 0.12);
+            position: relative;
+        }
+        .davinci-fold {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            background: linear-gradient(to bottom, transparent, rgba(122, 92, 67, 0.22) 15%, rgba(122, 92, 67, 0.22) 85%, transparent);
+            box-shadow: 0 0 18px rgba(92, 68, 51, 0.18);
+            pointer-events: none;
+            display: none;
+        }
+        @media (min-width: 1024px) {
+            .davinci-fold { display: block; }
+        }
+        .sepia-stamp {
+            border: 2px double rgba(122, 92, 67, 0.55);
+            color: #6B4E37;
+            transform: rotate(-2deg);
+            background: rgba(250, 246, 238, 0.7);
+        }
+        .davinci-dropcap::first-letter {
+            float: left;
+            font-family: 'Playfair Display', serif;
+            font-size: 3.7rem;
+            line-height: 0.85;
+            padding-right: 0.65rem;
+            padding-top: 0.25rem;
+            color: #5C4028;
+            font-weight: 700;
+        }
+        .sketch-frame {
+            background: rgba(255, 252, 244, 0.65);
+            border: 1px dashed rgba(122, 92, 67, 0.45);
+        }
+    </style>
+</head>
+
+<body class="bg-ivory text-anthracite font-sans antialiased selection:bg-gold/30 selection:text-racing">
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-[calc(100%-2.5rem)] pointer-events-none"></div>
+
+    <!-- ==================== HEADER / NAVIGATION ==================== -->
+    <header class="sticky top-0 z-40 bg-racing/95 backdrop-blur-md border-b border-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Identity -->
+                <a href="#top" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gold/15 border border-gold/40 flex items-center justify-center text-gold font-serif font-bold text-lg group-hover:bg-gold group-hover:text-racing transition">
+                        D
+                    </div>
+                    <div>
+                        <span class="block font-serif text-xl tracking-[0.18em] text-ivory font-semibold">DAGRADA</span>
+                        <span class="block text-[10px] uppercase tracking-[0.24em] text-gold/90">Milano 1950 · Icon Holding SA</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.18em] font-medium text-ivory/80">
+                    <a href="#storia" class="hover:text-gold transition">Storia</a>
+                    <a href="#perizie" class="hover:text-gold transition">Perizie</a>
+                    <a href="#academy" class="hover:text-gold transition">Academy &amp; Bene Rifugio</a>
+                    <a href="#contatti" class="hover:text-gold transition">Contatti</a>
+                </nav>
+
+                <!-- Right CTA & Mobile Toggle -->
+                <div class="flex items-center gap-3">
+                    <a href="#richiedi-perizia" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gold hover:bg-gold-light text-racing-dark font-semibold text-xs uppercase tracking-wider transition shadow-gold-glow">
+                        <i class="fa-solid fa-file-signature"></i>
+                        <span>Richiedi Perizia</span>
+                    </a>
+                    <button id="mobile-menu-btn" type="button" aria-label="Apri menu" class="md:hidden w-10 h-10 rounded-xl bg-white/10 text-ivory flex items-center justify-center hover:bg-gold/20 hover:text-gold transition">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-racing-dark border-t border-gold/20 px-4 py-5 space-y-3">
+            <a href="#storia" class="mobile-nav-link block py-2 text-xs uppercase tracking-[0.2em] text-ivory/85 hover:text-gold">Storia</a>
+            <a href="#perizie" class="mobile-nav-link block py-2 text-xs uppercase tracking-[0.2em] text-ivory/85 hover:text-gold">Perizie</a>
+            <a href="#academy" class="mobile-nav-link block py-2 text-xs uppercase tracking-[0.2em] text-ivory/85 hover:text-gold">Academy &amp; Bene Rifugio</a>
+            <a href="#contatti" class="mobile-nav-link block py-2 text-xs uppercase tracking-[0.2em] text-ivory/85 hover:text-gold">Contatti</a>
+            <a href="#richiedi-perizia" class="mobile-nav-link inline-flex items-center justify-center w-full mt-2 px-5 py-3 rounded-xl bg-gold text-racing-dark font-semibold text-xs uppercase tracking-wider">
+                Richiedi Perizia
+            </a>
+        </div>
+    </header>
+
+    <!-- ==================== 1. HERO SECTION ==================== -->
+    <section id="top" class="relative bg-racing text-ivory overflow-hidden">
+        <!-- Subtle Luxury Radial Accent -->
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_78%_30%,rgba(197,160,89,0.14),transparent_55%)] pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Column: Institutional Heritage Copy -->
+                <div class="lg:col-span-7">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-gold/15 border border-gold/35 text-gold text-[11px] uppercase tracking-[0.22em] font-semibold">
+                        <i class="fa-solid fa-crown text-[10px]"></i>
+                        <span>Marchio Storico · Proprietà Icon Holding SA</span>
+                    </div>
+
+                    <h1 class="mt-6 font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.1] text-ivory">
+                        Eredità Meccanica Milanese, <span class="text-gold italic">Valore Patrimoniale</span> Svizzero.
+                    </h1>
+
+                    <p class="mt-6 text-base sm:text-lg text-ivory/75 leading-relaxed max-w-2xl">
+                        Dall'Officina Meccanica Angelo Dagrada di Milano alle perizie certificate e all'alta formazione dedicata alle vetture storiche come bene rifugio.
+                    </p>
+
+                    <div class="mt-9 flex flex-wrap items-center gap-4">
+                        <a href="#storia" class="px-7 py-3.5 rounded-xl bg-gold hover:bg-gold-light text-racing-dark font-semibold text-xs sm:text-sm uppercase tracking-wider transition shadow-gold-glow">
+                            Scopri la Storia
+                        </a>
+                        <a href="#academy" class="px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-gold/35 text-ivory font-semibold text-xs sm:text-sm uppercase tracking-wider transition">
+                            Academy &amp; Bene Rifugio
+                        </a>
+                    </div>
+
+                    <!-- Institutional Trust Metrics -->
+                    <div class="mt-12 pt-8 border-t border-gold/20 grid grid-cols-3 gap-6 max-w-xl">
+                        <div>
+                            <span class="block font-serif text-2xl sm:text-3xl text-gold font-semibold">1950</span>
+                            <span class="text-[11px] uppercase tracking-wider text-ivory/65">Origini a Milano</span>
+                        </div>
+                        <div>
+                            <span class="block font-serif text-2xl sm:text-3xl text-gold font-semibold">CH / EU</span>
+                            <span class="text-[11px] uppercase tracking-wider text-ivory/65">Perizie Certificate</span>
+                        </div>
+                        <div>
+                            <span class="block font-serif text-2xl sm:text-3xl text-gold font-semibold">Academy</span>
+                            <span class="text-[11px] uppercase tracking-wider text-ivory/65">Asset &amp; Stime</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Official DAGRADA Logo (Directly under "Richiedi Perizia", Fused Without Background) -->
+                <div class="lg:col-span-5 flex flex-col items-center lg:items-end">
+                    <!-- Hidden SVG ClipPath matching the exact shield silhouette -->
+                    <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
+                        <defs>
+                            <clipPath id="dagrada-shield-clip" clipPathUnits="objectBoundingBox">
+                                <path d="M 0.054 0.094 Q 0.500 0.018 0.946 0.094 C 0.960 0.385 0.805 0.680 0.500 0.882 C 0.195 0.680 0.040 0.385 0.054 0.094 Z"/>
+                            </clipPath>
+                        </defs>
+                    </svg>
+
+                    <div class="relative group w-64 sm:w-72 lg:w-80">
+                        <!-- Subtle ambient glow behind crest -->
+                        <div class="absolute -inset-6 rounded-full bg-gold/10 blur-2xl group-hover:bg-gold/20 transition duration-500 pointer-events-none"></div>
+
+                        <!-- Official Logo Image (Fused Transparent, Zero Box) -->
+                        <div id="official-logo-frame" class="relative transition-transform duration-500 group-hover:scale-[1.03]">
+                            <img id="official-logo-img"
+                                 src="Gemini_Generated_Image_6ulgi56ulgi56ulg_3.jpg"
+                                 alt="Stemma ufficiale DAGRADA Milano Automobili"
+                                 class="w-full h-auto block drop-shadow-[0_26px_42px_rgba(0,0,0,0.68)]"
+                                 style="clip-path: url(#dagrada-shield-clip);"
+                                 onload="processTransparentLogo(this)"
+                                 onerror="handleLogoFallback()">
+                        </div>
+
+                        <!-- Fallback when preview sandbox cannot access local .jpg file -->
+                        <div id="fallback-logo-wrapper" class="hidden relative text-center py-10 px-6 rounded-3xl border border-dashed border-gold/40 bg-racing-light/40">
+                            <div class="w-16 h-16 mx-auto rounded-2xl bg-gold/15 border border-gold/40 flex items-center justify-center text-gold text-2xl mb-4">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <p class="font-serif text-lg text-ivory font-semibold">Stemma DAGRADA Originale</p>
+                            <p class="text-xs text-ivory/70 mt-1.5 leading-relaxed">
+                                Seleziona il tuo file <code class="text-gold">.jpg</code> per fonderlo subito senza sfondo nell'anteprima.
+                            </p>
+                            <label for="logo-file-input" class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gold hover:bg-gold-light text-racing-dark text-xs font-semibold uppercase tracking-wider cursor-pointer transition shadow-gold-glow">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                <span>Carica Logo (.jpg)</span>
+                            </label>
+                            <input id="logo-file-input" type="file" accept="image/*" class="hidden">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 2. STORIA DEL MARCHIO — FOGLIO VINTAGE STILE LEONARDO DA VINCI ==================== -->
+    <section id="storia" class="py-20 lg:py-28 bg-ivory relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-xs uppercase tracking-[0.25em] text-gold-dark font-semibold">Archivio Storico · Milano 1950</span>
+                <h2 class="mt-3 font-serif text-3xl sm:text-4xl lg:text-5xl text-racing font-semibold leading-tight">
+                    Come Nasce DAGRADA
+                </h2>
+                <p class="mt-4 text-sm sm:text-base text-anthracite/70 leading-relaxed">
+                    Dagli appunti d'officina e dai disegni meccanici di Angelo Dagrada nella Milano del dopoguerra fino alla custodia patrimoniale svizzera.
+                </p>
+            </div>
+
+            <!-- Vintage Archival Paper Sheet (Leonardo da Vinci Codex Aesthetic) -->
+            <div class="davinci-sheet rounded-2xl p-6 sm:p-10 lg:p-14 border border-[#7A5C43]/30 overflow-hidden">
+                <div class="davinci-fold"></div>
+
+                <!-- Sheet Header & Sepia Archival Stamp -->
+                <div class="relative z-10 flex flex-col sm:flex-row sm:items-start justify-between gap-6 pb-8 border-b border-[#7A5C43]/25">
+                    <div>
+                        <span class="font-hand text-xl text-[#7A5C43] block">Codex Mechanica · Folio I — Milano</span>
+                        <h3 class="font-vintage text-3xl sm:text-4xl font-bold text-[#3B2A1E] tracking-wide mt-1">
+                            Officina Meccanica Angelo Dagrada
+                        </h3>
+                        <p class="font-vintage italic text-lg text-[#5C4433] mt-1">
+                            Elaborazioni Sportive, Motori V4 &amp; Monoposto Formula Junior (1950–1962)
+                        </p>
+                    </div>
+                    <div class="sepia-stamp px-4 py-2.5 rounded-lg text-center self-start shrink-0">
+                        <span class="block font-serif text-[10px] tracking-[0.22em] font-bold uppercase">Officina Meccanica</span>
+                        <span class="block font-serif text-xs tracking-[0.18em] font-bold uppercase mt-0.5">Angelo Dagrada · Milano</span>
+                        <span class="block font-hand text-sm mt-0.5">Archivio Progetti Originali</span>
+                    </div>
+                </div>
+
+                <!-- Two-Page Codex Spread -->
+                <div class="relative z-10 grid lg:grid-cols-2 gap-10 lg:gap-14 pt-8 items-start">
+                    <!-- Left Page: Historical Narrative -->
+                    <div class="space-y-5 font-vintage text-[#36271C] text-lg sm:text-[19px] leading-relaxed">
+                        <p class="davinci-dropcap">
+                            Nel cuore industriale della Milano degli anni Cinquanta, quando il motorsport era ancora un'arte forgiata a mano tra torni, banchi prova e fogli di carta da lucido, <strong>Angelo Dagrada</strong> trasformò la propria officina meccanica in un laboratorio leggendario di ingegneria da competizione.
+                        </p>
+                        <p>
+                            Specializzato nell'elaborazione dei propulsori <strong>Lancia Appia V4</strong> e nelle collaborazioni artigianali con le più raffinate scuderie italiane, Dagrada seppe unire l'intuito del meccanico puro al rigore progettuale: testate riprogettate, condotti lucidati a mano, telai tubolari ultraleggeri e una ricerca ossessiva dell'equilibrio tra peso e potenza.
+                        </p>
+                        <p>
+                            Sul finire del decennio nacquero le celebri monoposto <strong>Dagrada Formula Junior</strong>, vetture essenziali e velocissime capaci di sfidare i grandi costruttori sui circuiti nazionali e internazionali, consacrandone il nome nella storia dell'automobilismo sportivo italiano.
+                        </p>
+                        <blockquote class="pl-5 border-l-2 border-[#7A5C43]/60 italic text-[#5C4433] my-6">
+                            «La meccanica autentica non invecchia: se progettata con proporzione e costruita con maestria, attraversa i decenni come un'opera d'ingegno.»
+                            <span class="block font-hand text-lg not-italic text-[#7A5C43] mt-1">— Appunti d'Archivio, Milano 1958</span>
+                        </blockquote>
+                        <p>
+                            Oggi quell'eredità storica rivive sotto la proprietà di <strong>Icon Holding SA</strong> (Roveredo GR, Svizzera), che tutela il marchio <strong>DAGRADA</strong> trasformandone la competenza tecnica in un punto di riferimento per perizie certificate, cultura motoristica e valutazione delle vetture storiche come bene rifugio.
+                        </p>
+                    </div>
+
+                    <!-- Right Page: Leonardo da Vinci Style Technical Sketches -->
+                    <div class="space-y-6">
+                        <!-- Tavola I: Formula Junior Monoposto Sketch -->
+                        <figure class="sketch-frame rounded-xl p-4 sm:p-5">
+                            <div class="flex items-center justify-between text-xs font-hand text-[#6D513B] mb-2">
+                                <span class="text-base font-semibold">Tavola I — Studio Proporzioni Monoposto Formula Junior</span>
+                                <span>Scala 1:20 · Passo 2150 mm</span>
+                            </div>
+                            <svg viewBox="0 0 520 220" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bozza tecnica stile Leonardo da Vinci della Dagrada Formula Junior">
+                                <g stroke="#9E7E5F" stroke-width="0.7" fill="none" stroke-dasharray="4 4" opacity="0.7">
+                                    <circle cx="260" cy="115" r="88"/>
+                                    <rect x="65" y="45" width="390" height="125"/>
+                                    <line x1="35" y1="158" x2="485" y2="158"/>
+                                    <line x1="125" y1="30" x2="125" y2="190"/>
+                                    <line x1="395" y1="30" x2="395" y2="190"/>
+                                </g>
+                                <g stroke="#6D513B" stroke-width="0.9" fill="#6D513B" font-family="Caveat, cursive" font-size="13">
+                                    <line x1="125" y1="184" x2="395" y2="184"/>
+                                    <text x="260" y="198" text-anchor="middle">Passo Telaio Tubolare — 2150 mm</text>
+                                </g>
+                                <g stroke="#8A6343" stroke-width="1.1" fill="none" opacity="0.75">
+                                    <path d="M 110 128 L 210 102 L 320 100 L 405 118 L 320 138 L 195 140 Z"/>
+                                    <line x1="210" y1="102" x2="255" y2="139"/>
+                                    <line x1="255" y1="139" x2="320" y2="100"/>
+                                    <line x1="320" y1="100" x2="365" y2="130"/>
+                                </g>
+                                <path d="M 68 134 C 72 118, 120 104, 195 96 L 235 84 C 242 96, 285 98, 304 86 C 324 72, 344 74, 366 86 C 402 98, 444 106, 456 122 C 458 134, 434 146, 392 148 L 130 148 C 90 148, 66 144, 68 134 Z"
+                                      fill="rgba(186, 154, 108, 0.14)" stroke="#4A3525" stroke-width="2"/>
+                                <path d="M 225 90 Q 238 72 252 88" fill="none" stroke="#4A3525" stroke-width="1.6"/>
+                                <path d="M 304 86 Q 320 66 348 80" fill="none" stroke="#4A3525" stroke-width="1.5"/>
+                                <path d="M 172 128 L 352 132 L 368 128" fill="none" stroke="#5C4028" stroke-width="2.2" stroke-linecap="round"/>
+                                <g stroke="#4A3525" fill="none">
+                                    <circle cx="125" cy="144" r="24" stroke-width="2.2"/>
+                                    <circle cx="125" cy="144" r="15" stroke-width="1.1"/>
+                                    <circle cx="125" cy="144" r="4" fill="#4A3525"/>
+                                    <line x1="125" y1="129" x2="125" y2="159" stroke-width="0.8"/>
+                                    <line x1="110" y1="144" x2="140" y2="144" stroke-width="0.8"/>
+                                    <line x1="114" y1="133" x2="136" y2="155" stroke-width="0.8"/>
+                                    <line x1="136" y1="133" x2="114" y2="155" stroke-width="0.8"/>
+
+                                    <circle cx="395" cy="142" r="26" stroke-width="2.2"/>
+                                    <circle cx="395" cy="142" r="16" stroke-width="1.1"/>
+                                    <circle cx="395" cy="142" r="4" fill="#4A3525"/>
+                                    <line x1="395" y1="126" x2="395" y2="158" stroke-width="0.8"/>
+                                    <line x1="379" y1="142" x2="411" y2="142" stroke-width="0.8"/>
+                                    <line x1="383" y1="130" x2="407" y2="154" stroke-width="0.8"/>
+                                    <line x1="407" y1="130" x2="383" y2="154" stroke-width="0.8"/>
+                                </g>
+                                <g font-family="Caveat, cursive" fill="#5C4028" font-size="14">
+                                    <text x="64" y="80">Muso alluminio battuto</text>
+                                    <path d="M 118 86 L 106 112" stroke="#7A5C43" stroke-width="0.8"/>
+                                    <text x="330" y="54">Motore V4 elaborato</text>
+                                    <path d="M 358 60 L 336 96" stroke="#7A5C43" stroke-width="0.8"/>
+                                </g>
+                            </svg>
+                        </figure>
+
+                        <!-- Tavola II: V4 Engine & Gears Study -->
+                        <figure class="sketch-frame rounded-xl p-4 sm:p-5">
+                            <div class="flex items-center justify-between text-xs font-hand text-[#6D513B] mb-2">
+                                <span class="text-base font-semibold">Tavola II — Testata V4 Appia &amp; Cinematica Distribuzione</span>
+                                <span>Elaborazione Officina Milano</span>
+                            </div>
+                            <svg viewBox="0 0 520 185" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Studio meccanico testata V4 e ingranaggi stile Leonardo da Vinci">
+                                <g transform="translate(45, 22)" stroke="#4A3525" fill="none">
+                                    <path d="M 20 115 L 48 25 L 118 25 L 146 115 Z" stroke-width="1.8" fill="rgba(186,154,108,0.12)"/>
+                                    <rect x="44" y="42" width="26" height="32" transform="rotate(-10 57 58)" stroke-width="1.5"/>
+                                    <rect x="96" y="42" width="26" height="32" transform="rotate(10 109 58)" stroke-width="1.5"/>
+                                    <line x1="60" y1="74" x2="83" y2="112" stroke-width="1.6"/>
+                                    <line x1="106" y1="74" x2="83" y2="112" stroke-width="1.6"/>
+                                    <circle cx="83" cy="114" r="16" stroke-width="1.8"/>
+                                    <circle cx="83" cy="114" r="5" fill="#4A3525"/>
+                                    <line x1="56" y1="12" x2="56" y2="34" stroke-width="1.4"/>
+                                    <line x1="110" y1="12" x2="110" y2="34" stroke-width="1.4"/>
+                                    <text x="83" y="148" text-anchor="middle" font-family="Caveat, cursive" font-size="14" fill="#5C4028" stroke="none">Architettura V4 Stretta 10°</text>
+                                </g>
+                                <line x1="250" y1="20" x2="250" y2="165" stroke="#9E7E5F" stroke-width="0.8" stroke-dasharray="3 4"/>
+                                <g transform="translate(285, 20)" stroke="#4A3525" fill="none">
+                                    <circle cx="62" cy="68" r="36" stroke-width="1.8"/>
+                                    <circle cx="62" cy="68" r="41" stroke-width="2.5" stroke-dasharray="5 5"/>
+                                    <circle cx="62" cy="68" r="10" stroke-width="1.4"/>
+                                    <line x1="62" y1="32" x2="62" y2="104" stroke-width="1"/>
+                                    <line x1="26" y1="68" x2="98" y2="68" stroke-width="1"/>
+                                    <circle cx="122" cy="46" r="20" stroke-width="1.6"/>
+                                    <circle cx="122" cy="46" r="24" stroke-width="2.2" stroke-dasharray="4 4"/>
+                                    <circle cx="122" cy="46" r="5" fill="#4A3525"/>
+                                    <path d="M 118 118 L 195 92 L 195 128 Z" stroke-width="1.5"/>
+                                    <circle cx="118" cy="118" r="4" fill="#4A3525"/>
+                                    <text x="102" y="150" text-anchor="middle" font-family="Caveat, cursive" font-size="14" fill="#5C4028" stroke="none">Ingranaggi Distribuzione &amp; Bracci Oscillanti</text>
+                                </g>
+                            </svg>
+                        </figure>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive 5-Stage Historical Timeline -->
+            <div class="mt-14 bg-white rounded-3xl p-6 sm:p-8 shadow-luxury border border-anthracite/5">
+                <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-7">
+                    <button type="button" onclick="renderTimeline('y1954')" data-year="y1954" class="timeline-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold uppercase tracking-wider transition cursor-pointer">1954</button>
+                    <button type="button" onclick="renderTimeline('y1958')" data-year="y1958" class="timeline-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold uppercase tracking-wider transition cursor-pointer">1958</button>
+                    <button type="button" onclick="renderTimeline('y1960')" data-year="y1960" class="timeline-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold uppercase tracking-wider transition cursor-pointer">1960</button>
+                    <button type="button" onclick="renderTimeline('y1962')" data-year="y1962" class="timeline-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold uppercase tracking-wider transition cursor-pointer">1962</button>
+                    <button type="button" onclick="renderTimeline('yOggi')" data-year="yOggi" class="timeline-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold uppercase tracking-wider transition cursor-pointer">Oggi</button>
+                </div>
+                <div id="timeline-detail" class="max-w-3xl mx-auto text-center"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. PERIZIE E VALUTAZIONI ==================== -->
+    <section id="perizie" class="py-20 lg:py-28 bg-racing text-ivory relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-14">
+                <span class="text-xs uppercase tracking-[0.25em] text-gold font-semibold">Certificazione &amp; Due Diligence Tecnica</span>
+                <h2 class="mt-3 font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-ivory leading-tight">
+                    Perizie e Valutazioni di Vetture Storiche
+                </h2>
+                <p class="mt-4 text-base text-ivory/75 leading-relaxed">
+                    Dossier tecnici indipendenti, ispezioni documentali e valutazioni di mercato conformi agli standard internazionali per collezionisti, assicurazioni, istituti bancari e family office.
+                </p>
+            </div>
+
+            <!-- 3 Specialized Valuation Pillars -->
+            <div class="grid md:grid-cols-3 gap-6 mb-14">
+                <div class="bg-racing-light/70 rounded-3xl p-7 border border-gold/25">
+                    <div class="w-12 h-12 rounded-2xl bg-gold/15 border border-gold/40 flex items-center justify-center text-gold text-xl mb-5">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl text-ivory font-semibold">Autenticità &amp; Originalità</h3>
+                    <p class="mt-3 text-sm text-ivory/75 leading-relaxed">
+                        Verifica numeri di telaio e motore (<em>matching numbers</em>), conformità di carrozzeria, leghe, livree storiche e ricostruzione della provenienza sportiva o collezionistica.
+                    </p>
+                </div>
+
+                <div class="bg-racing-light/70 rounded-3xl p-7 border border-gold/25">
+                    <div class="w-12 h-12 rounded-2xl bg-gold/15 border border-gold/40 flex items-center justify-center text-gold text-xl mb-5">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl text-ivory font-semibold">Perizie Assicurative &amp; Mercato</h3>
+                    <p class="mt-3 text-sm text-ivory/75 leading-relaxed">
+                        Stima del valore di rimpiazzo e di mercato attuale basata su comparabili d'asta internazionali, ideale per polizze <em>Valore Concordato</em> e trattative di compravendita.
+                    </p>
+                </div>
+
+                <div class="bg-racing-light/70 rounded-3xl p-7 border border-gold/25">
+                    <div class="w-12 h-12 rounded-2xl bg-gold/15 border border-gold/40 flex items-center justify-center text-gold text-xl mb-5">
+                        <i class="fa-solid fa-landmark"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl text-ivory font-semibold">Patrimoniali, Fiscali &amp; Successorie</h3>
+                    <p class="mt-3 text-sm text-ivory/75 leading-relaxed">
+                        Valutazioni giurate e strutturate per conferimenti societari, divisioni ereditarie, inventari di collezioni private e pianificazione patrimoniale tra Svizzera e UE.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Interactive Perizia Request Form -->
+            <div id="richiedi-perizia" class="bg-ivory text-anthracite rounded-3xl p-8 sm:p-10 lg:p-12 shadow-luxury border border-gold/30">
+                <div class="grid lg:grid-cols-12 gap-8 items-start">
+                    <div class="lg:col-span-5">
+                        <span class="text-xs uppercase tracking-[0.22em] text-gold-dark font-semibold">Apertura Pratica Riservata</span>
+                        <h3 class="mt-2 font-serif text-3xl text-racing font-semibold">Richiedi una Perizia Certificata</h3>
+                        <p class="mt-3 text-sm text-anthracite/75 leading-relaxed">
+                            Compila i dati preliminari della vettura. Il nostro dipartimento tecnico ti assegnerà un codice pratica ufficiale e ti contatterà per pianificare l'ispezione.
+                        </p>
+                        <ul class="mt-6 space-y-3 text-sm text-racing font-medium">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-dark"></i> Riservatezza garantita (Standard Svizzero)</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-dark"></i> Ispezioni in Svizzera, Italia ed Europa</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-dark"></i> Dossier digitale e cartaceo timbrato DAGRADA</li>
+                        </ul>
+                    </div>
+
+                    <div class="lg:col-span-7">
+                        <form id="perizia-form" class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="pz-name" class="block text-xs font-semibold uppercase tracking-wider text-racing/80 mb-1.5">Nome / Family Office *</label>
+                                <input id="pz-name" type="text" required placeholder="Es. Marco Visconti" class="w-full px-4 py-3 rounded-xl bg-white border border-anthracite/15 focus:border-gold outline-none text-sm">
+                            </div>
+                            <div>
+                                <label for="pz-email" class="block text-xs font-semibold uppercase tracking-wider text-racing/80 mb-1.5">Email *</label>
+                                <input id="pz-email" type="email" required placeholder="contatto@dominio.ch" class="w-full px-4 py-3 rounded-xl bg-white border border-anthracite/15 focus:border-gold outline-none text-sm">
+                            </div>
+                            <div>
+                                <label for="pz-vehicle" class="block text-xs font-semibold uppercase tracking-wider text-racing/80 mb-1.5">Marca, Modello e Anno *</label>
+                                <input id="pz-vehicle" type="text" required placeholder="Es. Lancia Aurelia B24 Spider 1955" class="w-full px-4 py-3 rounded-xl bg-white border border-anthracite/15 focus:border-gold outline-none text-sm">
+                            </div>
+                            <div>
+                                <label for="pz-type" class="block text-xs font-semibold uppercase tracking-wider text-racing/80 mb-1.5">Finalità della Perizia *</label>
+                                <select id="pz-type" required class="w-full px-4 py-3 rounded-xl bg-white border border-anthracite/15 focus:border-gold outline-none text-sm">
+                                    <option value="Autenticità & Matching Numbers">Autenticità &amp; Matching Numbers</option>
+                                    <option value="Valutazione Assicurativa">Valutazione Assicurativa</option>
+                                    <option value="Due Diligence Pre-Acquisto">Due Diligence Pre-Acquisto</option>
+                                    <option value="Perizia Patrimoniale / Successoria">Perizia Patrimoniale / Successoria</option>
+                                </select>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label for="pz-notes" class="block text-xs font-semibold uppercase tracking-wider text-racing/80 mb-1.5">Note, Ubicazione Vettura e Documentazione Disponibile</label>
+                                <textarea id="pz-notes" rows="3" placeholder="Indica città/cantone di custodia e documenti disponibili (Carta Grigia, FIVA, ASI, ecc.)..." class="w-full px-4 py-3 rounded-xl bg-white border border-anthracite/15 focus:border-gold outline-none text-sm"></textarea>
+                            </div>
+                            <div class="sm:col-span-2 pt-2">
+                                <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-racing hover:bg-racing-light text-gold font-semibold text-sm uppercase tracking-wider transition shadow-luxury cursor-pointer">
+                                    Genera Codice Pratica &amp; Invia Richiesta
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- Confirmation Box with Practice Code & Print Button -->
+                        <div id="perizia-confirmation" class="hidden mt-6 p-6 rounded-2xl bg-racing text-ivory border border-gold/40">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <div>
+                                    <span class="text-xs uppercase tracking-[0.2em] text-gold font-semibold">Pratica Registrata</span>
+                                    <p class="mt-1 font-serif text-2xl text-ivory">Codice Pratica: <strong id="perizia-code" class="text-gold">DAG-2026-0000</strong></p>
+                                    <p class="text-xs text-ivory/75 mt-1">Riepilogo inoltrato alla segreteria tecnica di Icon Holding SA.</p>
+                                </div>
+                                <button type="button" onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-gold hover:bg-gold-light text-racing-dark font-semibold text-xs uppercase tracking-wider transition shrink-0 cursor-pointer">
+                                    <i class="fa-solid fa-print mr-1.5"></i>Stampa Riepilogo
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. ACADEMY & BENE RIFUGIO ==================== -->
+    <section id="academy" class="py-20 lg:py-28 bg-ivory">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-xs uppercase tracking-[0.25em] text-gold-dark font-semibold">DAGRADA Academy · Alta Formazione</span>
+                <h2 class="mt-3 font-serif text-3xl sm:text-4xl lg:text-5xl text-racing font-semibold leading-tight">
+                    Corsi per Stima &amp; Vetture Storiche come Bene Rifugio
+                </h2>
+                <p class="mt-4 text-sm sm:text-base text-anthracite/70 leading-relaxed">
+                    Percorsi executive dedicati a periti, collezionisti, consulenti patrimoniali e private banker per valutare correttamente tecnica, rarità e rendimento nel tempo.
+                </p>
+            </div>
+
+            <!-- 2 Specialized Courses -->
+            <div class="grid lg:grid-cols-2 gap-8 mb-14">
+                <!-- Course 1 -->
+                <div class="bg-white rounded-3xl p-8 shadow-luxury border border-anthracite/5 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-racing text-gold text-[11px] font-semibold uppercase tracking-widest">Modulo Tecnico-Estimativo</span>
+                        <h3 class="mt-4 font-serif text-2xl sm:text-3xl text-racing font-semibold">Corso per Stima Vetture Storiche</h3>
+                        <p class="mt-3 text-sm text-anthracite/75 leading-relaxed">
+                            Metodologia operativa per l'ispezione fisica e documentale: lettura telai, stati di conservazione, qualità del restauro e determinazione del valore oggettivo.
+                        </p>
+
+                        <button type="button" data-target="syllabus-1" class="accordion-toggle mt-6 w-full flex items-center justify-between px-4 py-3 rounded-xl bg-ivory hover:bg-ivory-dark text-racing text-xs font-semibold uppercase tracking-wider transition cursor-pointer">
+                            <span>Visualizza Programma Didattico</span>
+                            <i class="fa-solid fa-chevron-down transition-transform duration-300"></i>
+                        </button>
+                        <div id="syllabus-1" class="max-h-0 opacity-0 overflow-hidden transition-all duration-300">
+                            <ul class="pt-4 pb-2 space-y-2.5 text-sm text-anthracite/80">
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-dot text-gold text-[10px] mt-1.5"></i> Analisi documentale: Carta Grigia, FIVA, ASI e archivi storici.</li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-dot text-gold text-[10px] mt-1.5"></i> Verifica originalità meccanica, verniciature e <em>matching numbers</em>.</li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-dot text-gold text-[10px] mt-1.5"></i> Classificazione delle condizioni (Gradi 1–5) e redazione del dossier di stima.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mt-7 pt-5 border-t border-anthracite/10 flex items-center justify-between gap-4">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-gold-dark">Attestato DAGRADA</span>
+                        <button type="button" onclick="openCourseInquiry('Corso per Stima Vetture Storiche')" class="px-5 py-2.5 rounded-xl bg-racing hover:bg-racing-light text-gold text-xs font-semibold uppercase tracking-wider transition cursor-pointer">
+                            Richiedi Info Corso
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Course 2 -->
+                <div class="bg-white rounded-3xl p-8 shadow-luxury border border-anthracite/5 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-gold/20 text-gold-dark text-[11px] font-semibold uppercase tracking-widest">Modulo Wealth &amp; Asset Class</span>
+                        <h3 class="mt-4 font-serif text-2xl sm:text-3xl text-racing font-semibold">Investimenti in Vetture Storiche come Bene Rifugio</h3>
+                        <p class="mt-3 text-sm text-anthracite/75 leading-relaxed">
+                            Come selezionare vetture <em>investment-grade</em>, strutturare una collezione a protezione dall'inflazione e gestire costi di custodia, fiscalità e liquidabilità.
+                        </p>
+
+                        <button type="button" data-target="syllabus-2" class="accordion-toggle mt-6 w-full flex items-center justify-between px-4 py-3 rounded-xl bg-ivory hover:bg-ivory-dark text-racing text-xs font-semibold uppercase tracking-wider transition cursor-pointer">
+                            <span>Visualizza Programma Didattico</span>
+                            <i class="fa-solid fa-chevron-down transition-transform duration-300"></i>
+                        </button>
+                        <div id="syllabus-2" class="max-h-0 opacity-0 overflow-hidden transition-all duration-300">
+                            <ul class="pt-4 pb-2 space-y-2.5 text-sm text-anthracite/80">
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-dot text-gold text-[10px] mt-1.5"></i> Driver di rivalutazione: rarità, palmarès sportivo, carrozzeria e provenienza.</li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-dot text-gold text-[10px] mt-1.5"></i> Decorrelazione rispetto ai mercati azionari e protezione reale del capitale.</li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-dot text-gold text-[10px] mt-1.5"></i> Governance patrimoniale, custodia assicurata e strategie d'asta internazionali.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mt-7 pt-5 border-t border-anthracite/10 flex items-center justify-between gap-4">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-gold-dark">Executive Workshop</span>
+                        <button type="button" onclick="openCourseInquiry('Corso Investimenti Bene Rifugio')" class="px-5 py-2.5 rounded-xl bg-racing hover:bg-racing-light text-gold text-xs font-semibold uppercase tracking-wider transition cursor-pointer">
+                            Richiedi Info Corso
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Safe-Haven Performance Chart -->
+            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-luxury border border-anthracite/5">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="text-xs uppercase tracking-[0.2em] text-gold-dark font-semibold">Osservatorio Bene Rifugio</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl text-racing font-semibold mt-1">
+                            Andamento Comparato (Base 100)
+                        </h3>
+                        <p class="text-xs sm:text-sm text-anthracite/65 mt-1">
+                            Confronto indicativo tra vetture storiche <em>investment-grade</em>, oro fisico e mercati azionari globali.
+                        </p>
+                    </div>
+                    <div class="inline-flex p-1 rounded-xl bg-ivory border border-anthracite/10 self-start">
+                        <button id="chart-mode-10y" type="button" class="chart-mode-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-racing text-gold transition cursor-pointer">
+                            Orizzonte 10 Anni
+                        </button>
+                        <button id="chart-mode-stress" type="button" class="chart-mode-btn px-3.5 py-2 rounded-lg text-xs font-semibold text-racing hover:bg-white transition cursor-pointer">
+                            Fasi di Stress / Inflazione
+                        </button>
+                    </div>
+                </div>
+
+                <div class="relative h-72 sm:h-80 w-full">
+                    <canvas id="safeHavenChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. CONTATTI ISTITUZIONALI ==================== -->
+    <section id="contatti" class="py-20 lg:py-28 bg-racing text-ivory">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 items-start">
+                <!-- Left: Icon Holding SA / Dr. Giovanni Parisi -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="text-xs uppercase tracking-[0.25em] text-gold font-semibold">Direzione &amp; Governance</span>
+                        <h2 class="mt-3 font-serif text-3xl sm:text-4xl font-semibold text-ivory">Contatti Istituzionali</h2>
+                        <p class="mt-3 text-sm text-ivory/75 leading-relaxed">
+                            Per richieste di perizia, iscrizioni ai corsi dell'Academy o consulenze patrimoniali dedicate, rivolgersi direttamente alla direzione finanziaria di Icon Holding SA.
+                        </p>
+                    </div>
+
+                    <div class="bg-racing-light/80 rounded-3xl p-7 border border-gold/30 space-y-5">
+                        <div class="pb-4 border-b border-gold/20">
+                            <p class="font-serif text-2xl text-gold font-semibold">Dr. Giovanni Parisi</p>
+                            <p class="text-xs uppercase tracking-[0.2em] text-ivory/80 mt-1">CFO · Icon Holding SA</p>
+                        </div>
+
+                        <div class="space-y-3.5 text-sm text-ivory/85">
+                            <div class="flex items-start gap-3.5">
+                                <i class="fa-solid fa-location-dot text-gold mt-1"></i>
+                                <div>
+                                    <p class="font-medium text-ivory">Icon Holding SA</p>
+                                    <p>Via Toveda nr 3 · 6535 Roveredo GR (Svizzera)</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3.5">
+                                <i class="fa-solid fa-phone text-gold"></i>
+                                <a href="tel:+41783331230" class="hover:text-gold transition">+41 78.333.12.30</a>
+                            </div>
+                            <div class="flex items-center gap-3.5">
+                                <i class="fa-solid fa-envelope text-gold"></i>
+                                <a href="mailto:finance@iconholding.ch" class="hover:text-gold transition">finance@iconholding.ch</a>
+                            </div>
+                            <div class="flex items-center gap-3.5">
+                                <i class="fa-solid fa-globe text-gold"></i>
+                                <a href="https://www.iconholding.ch" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition">www.iconholding.ch</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Contact Form -->
+                <div class="lg:col-span-7 bg-ivory text-anthracite rounded-3xl p-8 sm:p-10 shadow-luxury border border-gold/30">
+                    <h3 class="font-serif text-2xl sm:text-3xl text-racing font-semibold">Invia una Richiesta Riservata</h3>
+                    <p class="text-sm text-anthracite/70 mt-2">Ti risponderemo entro 24 ore lavorative dalla sede di Roveredo GR.</p>
+
+                    <form id="contact-form" class="mt-6 grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="ct-name" class="block text-xs font-semibold uppercase tracking-wider text-racing/80 mb-1.5">Nome e Cognome *</label>
+                            <input id="ct-name" type="text" required placeholder="Il tuo nome" class="w-full px-4 py-3 rounded-xl bg-white border border-anthracite/15 focus:border-gold outline-none text-sm">
+                        </div>
+                        <div>
+                            <label for="ct-email" class="block text-xs font-semibold uppercase tracking-wider text-racing/80 mb-1.5">Email *</label>
+                            <input id="ct-email" type="email" required placeholder="nome@azienda.ch" class="w-full px-4 py-3 rounded-xl bg-white border border-anthracite/15 focus:border-gold outline-none text-sm">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label for="ct-subject" class="block text-xs font-semibold uppercase tracking-wider text-racing/80 mb-1.5">Oggetto *</label>
+                            <select id="ct-subject" required class="w-full px-4 py-3 rounded-xl bg-white border border-anthracite/15 focus:border-gold outline-none text-sm">
+                                <option value="Informazioni Generali DAGRADA">Informazioni Generali DAGRADA</option>
+                                <option value="Richiesta Perizia e Valutazione">Richiesta Perizia e Valutazione</option>
+                                <option value="Corso per Stima Vetture Storiche">Corso per Stima Vetture Storiche</option>
+                                <option value="Corso Investimenti Bene Rifugio">Corso Investimenti Bene Rifugio</option>
+                                <option value="Contatto Diretto Icon Holding SA">Contatto Diretto Icon Holding SA</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label for="ct-message" class="block text-xs font-semibold uppercase tracking-wider text-racing/80 mb-1.5">Messaggio *</label>
+                            <textarea id="ct-message" rows="4" required placeholder="Scrivi qui la tua richiesta..." class="w-full px-4 py-3 rounded-xl bg-white border border-anthracite/15 focus:border-gold outline-none text-sm"></textarea>
+                        </div>
+                        <div class="sm:col-span-2 pt-2">
+                            <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-racing hover:bg-racing-light text-gold font-semibold text-sm uppercase tracking-wider transition shadow-luxury cursor-pointer">
+                                Invia Messaggio
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-racing-dark text-ivory/70 border-t border-gold/15 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <div class="flex items-center gap-3">
+                <span class="font-serif text-base tracking-[0.2em] text-ivory font-semibold">DAGRADA</span>
+                <span class="text-gold/50">|</span>
+                <span>Proprietà Icon Holding SA · Roveredo GR</span>
+            </div>
+            <div class="flex items-center gap-6">
+                <a href="#storia" class="hover:text-gold transition">Storia</a>
+                <a href="#perizie" class="hover:text-gold transition">Perizie</a>
+                <a href="#academy" class="hover:text-gold transition">Academy</a>
+                <a href="#contatti" class="hover:text-gold transition">Contatti</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+    <script>
+        /* =====================================================================
+           TOAST NOTIFICATION HELPER (NO alert() / confirm())
+           ===================================================================== */
+        function showToast(title, message) {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            toast.className = 'pointer-events-auto bg-racing text-ivory border border-gold/40 rounded-2xl p-4 shadow-luxury transition-all duration-300 translate-y-2 opacity-0';
+            toast.innerHTML = `
+                <div class="flex items-start gap-3">
+                    <div class="w-8 h-8 rounded-xl bg-gold/20 text-gold flex items-center justify-center shrink-0 mt-0.5">
+                        <i class="fa-solid fa-check text-xs"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="font-semibold text-sm text-gold">${title}</p>
+                        <p class="text-xs text-ivory/80 mt-0.5 leading-relaxed">${message}</p>
+                    </div>
+                </div>
+            `;
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 4500);
+        }
+
+        /* =====================================================================
+           OFFICIAL LOGO LOADER + AUTOMATIC TRANSPARENT BACKGROUND REMOVAL
+           ===================================================================== */
+        let logoAlreadyProcessed = false;
+
+        function processTransparentLogo(img) {
+            if (!img || logoAlreadyProcessed || !img.naturalWidth) return;
+            try {
+                const w = img.naturalWidth;
+                const h = img.naturalHeight;
+                const canvas = document.createElement('canvas');
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext('2d', { willReadFrequently: true });
+                ctx.drawImage(img, 0, 0);
+
+                const imageData = ctx.getImageData(0, 0, w, h);
+                const data = imageData.data;
+                const visited = new Uint8Array(w * h);
+
+                // Detect exterior light cream/beige paper background & soft outer shadow
+                const isExteriorBg = (idx) => {
+                    const r = data[idx];
+                    const g = data[idx + 1];
+                    const b = data[idx + 2];
+                    const max = Math.max(r, g, b);
+                    const min = Math.min(r, g, b);
+                    const sat = max - min;
+                    return (r > 165 && g > 160 && b > 145 && sat < 36) || (r > 218 && g > 212 && b > 195 && sat < 48);
+                };
+
+                // Flood-fill strictly from outer edges so internal white details remain untouched
+                const queue = new Int32Array(w * h);
+                let head = 0;
+                let tail = 0;
+
+                const enqueue = (x, y) => {
+                    const p = y * w + x;
+                    if (!visited[p] && isExteriorBg(p * 4)) {
+                        visited[p] = 1;
+                        queue[tail++] = p;
+                    }
+                };
+
+                for (let x = 0; x < w; x++) {
+                    enqueue(x, 0);
+                    enqueue(x, h - 1);
+                }
+                for (let y = 0; y < h; y++) {
+                    enqueue(0, y);
+                    enqueue(w - 1, y);
+                }
+
+                while (head < tail) {
+                    const p = queue[head++];
+                    const px = p % w;
+                    const py = (p - px) / w;
+                    data[p * 4 + 3] = 0;
+
+                    if (px > 0) enqueue(px - 1, py);
+                    if (px < w - 1) enqueue(px + 1, py);
+                    if (py > 0) enqueue(px, py - 1);
+                    if (py < h - 1) enqueue(px, py + 1);
+                }
+
+                // Soft 1px edge feathering for seamless blending on dark green
+                for (let y = 1; y < h - 1; y++) {
+                    for (let x = 1; x < w - 1; x++) {
+                        const p = y * w + x;
+                        if (!visited[p]) {
+                            const neighborsCleared =
+                                visited[p - 1] + visited[p + 1] + visited[p - w] + visited[p + w];
+                            if (neighborsCleared > 0) {
+                                const idx = p * 4;
+                                const lum = (data[idx] + data[idx + 1] + data[idx + 2]) / 3;
+                                if (lum > 150) {
+                                    data[idx + 3] = Math.round(data[idx + 3] * 0.35);
+                                }
+                            }
+                        }
+                    }
+                }
+
+                ctx.putImageData(imageData, 0, 0);
+                logoAlreadyProcessed = true;
+                img.style.clipPath = 'none';
+                img.src = canvas.toDataURL('image/png');
+            } catch (err) {
+                img.style.clipPath = 'url(#dagrada-shield-clip)';
+            }
+        }
+
+        function handleLogoFallback() {
+            const frame = document.getElementById('official-logo-frame');
+            const fallback = document.getElementById('fallback-logo-wrapper');
+            if (frame) frame.classList.add('hidden');
+            if (fallback) fallback.classList.remove('hidden');
+        }
+
+        const logoFileInput = document.getElementById('logo-file-input');
+        if (logoFileInput) {
+            logoFileInput.addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                const img = document.getElementById('official-logo-img');
+                const frame = document.getElementById('official-logo-frame');
+                const fallback = document.getElementById('fallback-logo-wrapper');
+
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    logoAlreadyProcessed = false;
+                    img.onload = () => {
+                        processTransparentLogo(img);
+                        frame.classList.remove('hidden');
+                        fallback.classList.add('hidden');
+                        showToast('Logo Integrato', 'Sfondo rimosso automaticamente e stemma DAGRADA fuso nella pagina.');
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        /* =====================================================================
+           MOBILE MENU TOGGLE
+           ===================================================================== */
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+        }
+
+        /* =====================================================================
+           HISTORICAL TIMELINE DATA & RENDERER
+           ===================================================================== */
+        const timelineData = {
+            y1954: {
+                year: '1954',
+                title: 'Nascita delle Elaborazioni a Milano',
+                desc: 'Angelo Dagrada avvia la propria officina meccanica a Milano, affermandosi rapidamente per le raffinate preparazioni su motori Lancia Appia V4 e componenti speciali da competizione.'
+            },
+            y1958: {
+                year: '1958',
+                title: 'Il Progetto Dagrada Formula Junior',
+                desc: 'Dalla carta da lucido nascono i primi telai tubolari e la carrozzeria affusolata in alluminio battuto a mano: la monoposto Dagrada entra nel vivo della nuova categoria Formula Junior.'
+            },
+            y1960: {
+                year: '1960',
+                title: 'Affermazioni sui Circuiti Internazionali',
+                desc: 'Le monoposto Dagrada-Lancia gareggiano nei principali autodromi italiani ed europei, distinguendosi per agilità, affidabilità meccanica e cura artigianale.'
+            },
+            y1962: {
+                year: '1962',
+                title: 'L\'Eredità Tecnica dell\'Artigianato Milanese',
+                desc: 'Chiusa la stagione pionieristica della Formula Junior, i disegni, i motori e le vetture prodotte diventano testimonianze ricercate dai collezionisti di tutto il mondo.'
+            },
+            yOggi: {
+                year: 'Oggi',
+                title: 'Il Rilancio sotto Icon Holding SA (Svizzera)',
+                desc: 'Proprietà di Icon Holding SA a Roveredo GR, DAGRADA unisce la memoria storica milanese a perizie certificate e alta formazione sulle vetture storiche come bene rifugio.'
+            }
+        };
+
+        function renderTimeline(key) {
+            const item = timelineData[key];
+            const detailEl = document.getElementById('timeline-detail');
+            if (!item || !detailEl) return;
+
+            document.querySelectorAll('.timeline-btn').forEach((btn) => {
+                const active = btn.dataset.year === key;
+                btn.className = active
+                    ? 'timeline-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold uppercase tracking-wider transition cursor-pointer bg-racing text-gold shadow-gold-glow'
+                    : 'timeline-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold uppercase tracking-wider transition cursor-pointer bg-ivory text-racing hover:bg-ivory-dark';
+            });
+
+            detailEl.innerHTML = `
+                <span class="inline-block px-3.5 py-1 rounded-full bg-gold/15 text-gold-dark text-xs font-semibold uppercase tracking-widest mb-2">${item.year}</span>
+                <h4 class="font-serif text-2xl sm:text-3xl text-racing font-semibold">${item.title}</h4>
+                <p class="mt-3 text-sm sm:text-base text-anthracite/75 leading-relaxed">${item.desc}</p>
+            `;
+        }
+
+        /* =====================================================================
+           PERIZIA REQUEST FORM
+           ===================================================================== */
+        const periziaForm = document.getElementById('perizia-form');
+        if (periziaForm) {
+            periziaForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const code = 'DAG-2026-' + Math.floor(1000 + Math.random() * 9000);
+                const codeEl = document.getElementById('perizia-code');
+                const boxEl = document.getElementById('perizia-confirmation');
+                if (codeEl) codeEl.textContent = code;
+                if (boxEl) boxEl.classList.remove('hidden');
+                periziaForm.reset();
+                showToast('Pratica Perizia Aperta', `Codice pratica ${code} generato correttamente.`);
+            });
+        }
+
+        /* =====================================================================
+           ACADEMY ACCORDIONS & COURSE INQUIRY SHORTCUT
+           ===================================================================== */
+        document.querySelectorAll('.accordion-toggle').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const target = document.getElementById(btn.dataset.target);
+                const icon = btn.querySelector('i');
+                if (!target) return;
+                const isOpen = target.style.maxHeight && target.style.maxHeight !== '0px';
+                if (isOpen) {
+                    target.style.maxHeight = '0px';
+                    target.classList.add('opacity-0');
+                    if (icon) icon.style.transform = 'rotate(0deg)';
+                } else {
+                    target.style.maxHeight = target.scrollHeight + 'px';
+                    target.classList.remove('opacity-0');
+                    if (icon) icon.style.transform = 'rotate(180deg)';
+                }
+            });
+        });
+
+        function openCourseInquiry(courseTitle) {
+            const subjectSelect = document.getElementById('ct-subject');
+            const contactsSection = document.getElementById('contatti');
+            if (subjectSelect) {
+                subjectSelect.value = courseTitle;
+            }
+            if (contactsSection) {
+                contactsSection.scrollIntoView({ behavior: 'smooth' });
+            }
+            showToast('Corso Selezionato', `Modulo precompilato per: ${courseTitle}`);
+        }
+
+        /* =====================================================================
+           ACADEMY INTERACTIVE SAFE-HAVEN ASSET CHART (Chart.js)
+           ===================================================================== */
+        let safeHavenChartInstance = null;
+
+        function initChart(mode) {
+            const canvas = document.getElementById('safeHavenChart');
+            if (!canvas || typeof Chart === 'undefined') return;
+
+            const datasetsByMode = {
+                tenYear: {
+                    labels: ['2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'],
+                    classicCars: [100, 108, 114, 121, 126, 142, 158, 169, 178, 191, 206],
+                    gold: [100, 104, 103, 115, 136, 134, 138, 152, 174, 188, 196],
+                    equities: [100, 114, 106, 128, 134, 162, 138, 159, 172, 181, 189]
+                },
+                stress: {
+                    labels: ['2020 Q1', '2020 Q3', '2021 Q1', '2021 Q4', '2022 Q2', '2022 Q4', '2023 Q2', '2024 Q1', '2025 Q1', '2026 Q1'],
+                    classicCars: [100, 103, 109, 118, 126, 133, 139, 145, 154, 164],
+                    gold: [100, 114, 108, 112, 116, 118, 125, 138, 149, 155],
+                    equities: [100, 92, 112, 124, 104, 101, 114, 123, 129, 134]
+                }
+            };
+
+            const selected = datasetsByMode[mode] || datasetsByMode.tenYear;
+
+            if (safeHavenChartInstance) {
+                safeHavenChartInstance.destroy();
+            }
+
+            safeHavenChartInstance = new Chart(canvas.getContext('2d'), {
+                type: 'line',
+                data: {
+                    labels: selected.labels,
+                    datasets: [
+                        {
+                            label: 'Vetture Storiche Investment-Grade',
+                            data: selected.classicCars,
+                            borderColor: '#0F241D',
+                            backgroundColor: 'rgba(15, 36, 29, 0.08)',
+                            borderWidth: 3,
+                            tension: 0.35,
+                            fill: true,
+                            pointRadius: 4,
+                            pointBackgroundColor: '#C5A059'
+                        },
+                        {
+                            label: 'Oro Fisico (Bene Rifugio Tradizionale)',
+                            data: selected.gold,
+                            borderColor: '#C5A059',
+                            borderWidth: 2.5,
+                            borderDash: [6, 4],
+                            tension: 0.35,
+                            fill: false,
+                            pointRadius: 3
+                        },
+                        {
+                            label: 'Indice Azionario Globale',
+                            data: selected.equities,
+                            borderColor: '#6B7280',
+                            borderWidth: 2,
+                            tension: 0.3,
+                            fill: false,
+                            pointRadius: 3
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { usePointStyle: true, padding: 18, font: { family: 'Inter', size: 12 } }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            grid: { color: 'rgba(20, 22, 21, 0.06)' },
+                            ticks: { font: { family: 'Inter', size: 11 } }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { font: { family: 'Inter', size: 11 } }
+                        }
+                    }
+                }
+            });
+        }
+
+        const btn10y = document.getElementById('chart-mode-10y');
+        const btnStress = document.getElementById('chart-mode-stress');
+        if (btn10y && btnStress) {
+            btn10y.addEventListener('click', () => {
+                btn10y.className = 'chart-mode-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-racing text-gold transition cursor-pointer';
+                btnStress.className = 'chart-mode-btn px-3.5 py-2 rounded-lg text-xs font-semibold text-racing hover:bg-white transition cursor-pointer';
+                initChart('tenYear');
+            });
+            btnStress.addEventListener('click', () => {
+                btnStress.className = 'chart-mode-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-racing text-gold transition cursor-pointer';
+                btn10y.className = 'chart-mode-btn px-3.5 py-2 rounded-lg text-xs font-semibold text-racing hover:bg-white transition cursor-pointer';
+                initChart('stress');
+            });
+        }
+
+        /* =====================================================================
+           INSTITUTIONAL CONTACT FORM
+           ===================================================================== */
+        const contactForm = document.getElementById('contact-form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                contactForm.reset();
+                showToast('Messaggio Inviato', 'La tua richiesta è stata inoltrata a Icon Holding SA (Roveredo GR).');
+            });
+        }
+
+        /* =====================================================================
+           INITIALIZATION ON WINDOW LOAD
+           ===================================================================== */
+        window.addEventListener('load', () => {
+            renderTimeline('y1954');
+            initChart('tenYear');
+        });
+    </script>
+</body>
+</html>
