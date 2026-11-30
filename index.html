@@ -1,311 +1,739 @@
 <!DOCTYPE html>
-<html lang="it" class="scroll-smooth">
+<html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DAGRADA — Heritage, Perizie &amp; Academy | Icon Holding SA</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dagrada Automobili — Tavolo del Progettista</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            racing: { DEFAULT: '#0F241D', light: '#17352B', dark: '#091712' },
+            anthracite: '#141615',
+            gold: { DEFAULT: '#C5A059', light: '#DFC285', dark: '#9E7B38' },
+            ivory: { DEFAULT: '#F7F5F0', dark: '#ECE7DC' }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            vintage: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            hand: ['Caveat', 'cursive'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    #dagrada-desk-section {
+      --dg-bg: #111413;
+      --dg-gold: #C5A059;
+      --dg-gold-soft: rgba(197, 160, 89, 0.28);
+      --dg-crimson: #B8292F;
+      --dg-paper: #FAF6EE;
+      --dg-paper-ink: #241D16;
+      --dg-bp: #15222B;
+      position: relative;
+      background-color: var(--dg-bg);
+      background-image:
+        radial-gradient(circle at 50% 48%, rgba(197, 160, 89, 0.09) 0%, rgba(9, 13, 11, 0.94) 82%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(rgba(197, 160, 89, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(197, 160, 89, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+      color: #F7F5F0;
+      border-top: 1px solid var(--dg-gold-soft);
+      border-bottom: 1px solid var(--dg-gold-soft);
+      overflow: hidden;
+    }
 
-    <!-- Google Fonts: Playfair Display, Inter, Cormorant Garamond, Caveat, JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    @keyframes dgKenBurns {
+      0%   { transform: scale(1.02) translate(0%, 0%); }
+      50%  { transform: scale(1.11) translate(-1.5%, -1%); }
+      100% { transform: scale(1.02) translate(0%, 0%); }
+    }
 
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    #dagrada-desk-section .dg-animated-photo {
+      animation: dgKenBurns 22s ease-in-out infinite;
+      will-change: transform;
+    }
 
-    <!-- Chart.js for Safe-Haven Asset Chart -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    #dagrada-desk-section .dg-video-stage:hover .dg-animated-photo {
+      animation-play-state: paused;
+    }
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        racing: {
-                            DEFAULT: '#0F241D',
-                            light: '#17352B',
-                            dark: '#091712'
-                        },
-                        anthracite: '#141615',
-                        gold: {
-                            DEFAULT: '#C5A059',
-                            light: '#DFC285',
-                            dark: '#9E7B38'
-                        },
-                        ivory: {
-                            DEFAULT: '#F7F5F0',
-                            dark: '#ECE7DC'
-                        }
-                    },
-                    fontFamily: {
-                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
-                        sans: ['Inter', 'system-ui', 'sans-serif'],
-                        vintage: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-                        hand: ['Caveat', 'cursive']
-                    },
-                    boxShadow: {
-                        luxury: '0 20px 50px -15px rgba(15, 36, 29, 0.18)',
-                        'gold-glow': '0 10px 30px -8px rgba(197, 160, 89, 0.35)'
-                    }
-                }
-            }
-        };
-    </script>
+    #dagrada-desk-section .dg-tacho-btn {
+      width: 74px;
+      height: 74px;
+      border-radius: 9999px;
+      background: rgba(15, 36, 29, 0.92);
+      border: 2px solid var(--dg-gold);
+      box-shadow: 0 0 0 8px rgba(197, 160, 89, 0.18), 0 18px 35px rgba(0, 0, 0, 0.85);
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
 
-    <style>
-        /* Vintage Leonardo da Vinci Codex Parchment Sheet */
-        .davinci-sheet {
-            background-color: #FAF6EE;
-            background-image:
-                radial-gradient(rgba(122, 92, 67, 0.08) 1px, transparent 0),
-                linear-gradient(135deg, rgba(255, 252, 245, 0.9) 0%, rgba(242, 234, 218, 0.95) 100%);
-            background-size: 22px 22px, 100% 100%;
-            box-shadow:
-                0 25px 60px -15px rgba(45, 32, 20, 0.22),
-                inset 0 0 60px rgba(138, 105, 68, 0.12);
-            position: relative;
-        }
-        .davinci-fold {
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            left: 50%;
-            width: 2px;
-            background: linear-gradient(to bottom, transparent, rgba(122, 92, 67, 0.22) 15%, rgba(122, 92, 67, 0.22) 85%, transparent);
-            box-shadow: 0 0 18px rgba(92, 68, 51, 0.18);
-            pointer-events: none;
-            display: none;
-        }
-        @media (min-width: 1024px) {
-            .davinci-fold { display: block; }
-        }
-        .sepia-stamp {
-            border: 2px double rgba(122, 92, 67, 0.55);
-            color: #6B4E37;
-            transform: rotate(-2deg);
-            background: rgba(250, 246, 238, 0.7);
-        }
-        .davinci-dropcap::first-letter {
-            float: left;
-            font-family: 'Playfair Display', serif;
-            font-size: 3.7rem;
-            line-height: 0.85;
-            padding-right: 0.65rem;
-            padding-top: 0.25rem;
-            color: #5C4028;
-            font-weight: 700;
-        }
-        .sketch-frame {
-            background: rgba(255, 252, 244, 0.65);
-            border: 1px dashed rgba(122, 92, 67, 0.45);
-        }
+    #dagrada-desk-section .dg-video-stage:hover .dg-tacho-btn {
+      transform: scale(1.08);
+      border-color: #F7F5F0;
+      box-shadow: 0 0 0 12px rgba(184, 41, 47, 0.3), 0 22px 42px rgba(0, 0, 0, 0.9);
+    }
 
-        /* =====================================================================
-           SCOPED STYLES: TAVOLO DEL PROGETTISTA DAGRADA (#dagrada-desk-section)
-           ===================================================================== */
-        #dagrada-desk-section {
-            --dg-bg: #111413;
-            --dg-surface: #181D1B;
-            --dg-gold: #C5A059;
-            --dg-gold-soft: rgba(197, 160, 89, 0.28);
-            --dg-crimson: #B8292F;
-            --dg-paper: #FAF6EE;
-            --dg-paper-ink: #241D16;
-            --dg-bp: #15222B;
-            --dg-bp-line: #7CC0F5;
-            position: relative;
-            background-color: var(--dg-bg);
-            background-image:
-                radial-gradient(circle at 50% 48%, rgba(197, 160, 89, 0.09) 0%, rgba(9, 13, 11, 0.92) 82%),
-                linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-                linear-gradient(rgba(197, 160, 89, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(197, 160, 89, 0.03) 1px, transparent 1px);
-            background-size: 100% 100%, 24px 24px, 24px 24px, 120px 120px, 120px 120px;
-            color: #F7F5F0;
-            border-top: 1px solid var(--dg-gold-soft);
-            border-bottom: 1px solid var(--dg-gold-soft);
-            overflow: hidden;
-        }
+    #dagrada-desk-section .dg-pair-card {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+      cursor: pointer;
+    }
 
-        #dagrada-desk-section .dg-mono {
-            font-family: 'JetBrains Mono', monospace;
-        }
+    #dagrada-desk-section .dg-pair-card:hover {
+      z-index: 35 !important;
+      transform: translateY(-4px) scale(1.03) rotate(0deg) !important;
+    }
 
-        /* Animazione lenta sulla fotografia centrale prima del play */
-        @keyframes dgKenBurns {
-            0% { transform: scale(1.02) translate(0%, 0%); }
-            50% { transform: scale(1.11) translate(-1.5%, -1%); }
-            100% { transform: scale(1.02) translate(0%, 0%); }
-        }
+    #dagrada-desk-section .dg-pair-card.dg-dimmed {
+      opacity: 0.22;
+      filter: grayscale(0.75);
+    }
 
-        #dagrada-desk-section .dg-animated-photo {
-            animation: dgKenBurns 22s ease-in-out infinite;
-            will-change: transform;
-        }
+    #dagrada-desk-section .dg-polaroid-box {
+      background: #F4F1EA;
+      padding: 8px 8px 10px 8px;
+      border-radius: 3px;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.72);
+      color: #1D1B18;
+    }
 
-        #dagrada-desk-section .dg-video-stage:hover .dg-animated-photo {
-            animation-play-state: paused;
-        }
+    #dagrada-desk-section .dg-photo-bw img {
+      filter: grayscale(1) contrast(1.22) brightness(0.96);
+    }
 
-        /* Pulsante Play stile tachimetro meccanico */
-        #dagrada-desk-section .dg-tacho-btn {
-            width: 74px;
-            height: 74px;
-            border-radius: 9999px;
-            background: rgba(15, 36, 29, 0.9);
-            border: 2px solid var(--dg-gold);
-            box-shadow: 0 0 0 8px rgba(197, 160, 89, 0.18), 0 18px 35px rgba(0, 0, 0, 0.85);
-            transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
-        }
+    #dagrada-desk-section .dg-photo-color img {
+      filter: contrast(1.1) saturate(1.12);
+    }
 
-        #dagrada-desk-section .dg-video-stage:hover .dg-tacho-btn {
-            transform: scale(1.08);
-            border-color: #F7F5F0;
-            box-shadow: 0 0 0 12px rgba(184, 41, 47, 0.3), 0 22px 42px rgba(0, 0, 0, 0.9);
-        }
+    #dagrada-desk-section .dg-anecdote-note {
+      background: var(--dg-paper);
+      color: var(--dg-paper-ink);
+      border-left: 3px solid var(--dg-crimson);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.68);
+      background-image: repeating-linear-gradient(
+        transparent,
+        transparent 19px,
+        rgba(138, 105, 68, 0.16) 20px
+      );
+    }
 
-        /* Coppia funzionale Foto + Appunto sul tavolo */
-        #dagrada-desk-section .dg-pair-card {
-            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, box-shadow 0.32s ease;
-            cursor: pointer;
-        }
+    #dagrada-desk-section[dir="rtl"] .dg-anecdote-note {
+      border-left: none;
+      border-right: 3px solid var(--dg-crimson);
+    }
 
-        #dagrada-desk-section .dg-pair-card:hover {
-            z-index: 35 !important;
-            transform: translateY(-4px) scale(1.03) rotate(0deg) !important;
-        }
+    #dagrada-desk-section .dg-blueprint-note {
+      background: var(--dg-bp);
+      color: #DCEEFF;
+      border: 1px solid rgba(124, 192, 245, 0.35);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.72);
+      background-image:
+        linear-gradient(rgba(124, 192, 245, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(124, 192, 245, 0.08) 1px, transparent 1px);
+      background-size: 12px 12px;
+    }
 
-        #dagrada-desk-section .dg-pair-card.dg-dimmed {
-            opacity: 0.24;
-            filter: grayscale(0.7);
-        }
-
-        #dagrada-desk-section .dg-polaroid-box {
-            background: #F4F1EA;
-            padding: 8px 8px 10px 8px;
-            border-radius: 3px;
-            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.72);
-            color: #1D1B18;
-        }
-
-        #dagrada-desk-section .dg-photo-bw img {
-            filter: grayscale(1) contrast(1.22) brightness(0.96);
-        }
-
-        #dagrada-desk-section .dg-photo-color img {
-            filter: contrast(1.1) saturate(1.12);
-        }
-
-        #dagrada-desk-section .dg-anecdote-note {
-            background: var(--dg-paper);
-            color: var(--dg-paper-ink);
-            border-left: 3px solid var(--dg-crimson);
-            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.68);
-            background-image: repeating-linear-gradient(
-                transparent,
-                transparent 19px,
-                rgba(138, 105, 68, 0.16) 20px
-            );
-        }
-
-        #dagrada-desk-section[dir="rtl"] .dg-anecdote-note {
-            border-left: none;
-            border-right: 3px solid var(--dg-crimson);
-        }
-
-        #dagrada-desk-section .dg-blueprint-note {
-            background: var(--dg-bp);
-            color: #DCEEFF;
-            border: 1px solid rgba(124, 192, 245, 0.35);
-            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.72);
-            background-image:
-                linear-gradient(rgba(124, 192, 245, 0.08) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(124, 192, 245, 0.08) 1px, transparent 1px);
-            background-size: 12px 12px;
-        }
-
-        /* Disposizione Flat-Lay su schermi larghi (Desktop) */
-        @media (min-width: 1200px) {
-            #dagrada-desk-section .dg-workbench-stage {
-                position: relative;
-                height: 690px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-            }
-            #dagrada-desk-section .dg-center-rig {
-                position: relative;
-                z-index: 15;
-                width: 530px;
-            }
-            #dagrada-desk-section .dg-slot-1 {
-                position: absolute;
-                top: 8px;
-                left: 0;
-                width: 385px;
-                transform: rotate(-2.5deg);
-                z-index: 20;
-            }
-            #dagrada-desk-section .dg-slot-2 {
-                position: absolute;
-                top: 10px;
-                right: 0;
-                width: 390px;
-                transform: rotate(2.2deg);
-                z-index: 20;
-            }
-            #dagrada-desk-section .dg-slot-3 {
-                position: absolute;
-                bottom: 10px;
-                left: 0;
-                width: 395px;
-                transform: rotate(1.8deg);
-                z-index: 21;
-            }
-            #dagrada-desk-section .dg-slot-4 {
-                position: absolute;
-                bottom: 8px;
-                right: 0;
-                width: 395px;
-                transform: rotate(-2deg);
-                z-index: 21;
-            }
-            #dagrada-desk-section .dg-slot-5 {
-                position: absolute;
-                bottom: -6px;
-                left: 50%;
-                width: 440px;
-                transform: translateX(-50%) rotate(0.6deg);
-                z-index: 22;
-            }
-            #dagrada-desk-section .dg-slot-5:hover {
-                transform: translateX(-50%) translateY(-4px) scale(1.03) rotate(0deg) !important;
-            }
-        }
-    </style>
+    @media (min-width: 1200px) {
+      #dagrada-desk-section .dg-workbench-stage {
+        position: relative;
+        height: 700px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #dagrada-desk-section .dg-center-rig {
+        position: relative;
+        z-index: 15;
+        width: 530px;
+      }
+      #dagrada-desk-section .dg-slot-1 {
+        position: absolute;
+        top: 8px;
+        left: 0;
+        width: 390px;
+        transform: rotate(-2.4deg);
+        z-index: 20;
+      }
+      #dagrada-desk-section .dg-slot-2 {
+        position: absolute;
+        top: 10px;
+        right: 0;
+        width: 395px;
+        transform: rotate(2.1deg);
+        z-index: 20;
+      }
+      #dagrada-desk-section .dg-slot-3 {
+        position: absolute;
+        bottom: 12px;
+        left: 0;
+        width: 395px;
+        transform: rotate(1.8deg);
+        z-index: 21;
+      }
+      #dagrada-desk-section .dg-slot-4 {
+        position: absolute;
+        bottom: 10px;
+        right: 0;
+        width: 395px;
+        transform: rotate(-2deg);
+        z-index: 21;
+      }
+      #dagrada-desk-section .dg-slot-5 {
+        position: absolute;
+        bottom: -6px;
+        left: 50%;
+        width: 445px;
+        transform: translateX(-50%) rotate(0.6deg);
+        z-index: 22;
+      }
+      #dagrada-desk-section .dg-slot-5:hover {
+        transform: translateX(-50%) translateY(-4px) scale(1.03) rotate(0deg) !important;
+      }
+    }
+  </style>
 </head>
+<body class="bg-[#111413] text-ivory antialiased">
 
-<body class="bg-ivory text-anthracite font-sans antialiased selection:bg-gold/30 selection:text-racing">
+  <section id="dagrada-desk-section" class="py-10 px-4 sm:px-6 lg:px-8" dir="ltr" aria-label="Tavolo di Progettazione Dagrada">
+    <div class="max-w-[1440px] mx-auto">
 
-    <!-- Toast Notifications Container -->
-    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-[calc(100%-2.5rem)] pointer-events-none"></div>
+      <!-- Barra superiore: Intestazione, Filtri B&N/Colori e Selettore Lingua -->
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-gold/25">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-gold block" data-dg-i18n="stamp">
+            OFFICINA ANGELO DAGRADA · MILANO · ARCHIVIO &amp; PROGETTI
+          </span>
+          <h2 class="font-serif text-2xl sm:text-3xl text-ivory mt-0.5" data-dg-i18n="title">
+            Il Tavolo del Progettista
+          </h2>
+        </div>
 
-    <!-- ==================== HEADER / NAVIGATION ==================== -->
-    <header class="sticky top-0 z-40 bg-racing/95 backdrop-blur-md border-b border-gold/20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
-                <!-- Brand Identity -->
-                <a href="#top" class="flex items-center gap-3 group">
-                    <div class="w-10 h-10 rounded-xl bg-gold/15 border border-gold/40 flex items-center justify-center text-gold font-serif font-bold text-lg group-hover:bg-gold group-hover:text-racing transition">
-                        D
-                    </div>
-                    <div>
-                        <span class="block font-serif text-xl tracking-[0.18em] text-ivory font-semibold">DAGRADA</span>
-                        <span class="block text-[10px] uppercase tracking-[0.24em] text-gold/90">Milano 1950 · Icon Holding SA</span>
-                    </div>
-                </a>
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="flex items-center gap-1.5" role="group" aria-label="Filtro archivio Dagrada">
+            <button type="button" data-dg-filter="all" onclick="dgSetFilter('all')"
+              class="dg-filter-btn font-mono text-xs px-3 py-1.5 rounded border border-gold bg-gold text-racing font-bold uppercase tracking-wider transition">
+              <span data-dg-i18n="filterAll">Tutti (5)</span>
+            </button>
+            <button type="button" data-dg-filter="bw" onclick="dgSetFilter('bw')"
+              class="dg-filter-btn font-mono text-xs px-3 py-1.5 rounded border border-gold/40 bg-racing/70 text-ivory hover:border-gold uppercase tracking-wider transition">
+              <span data-dg-i18n="filterBW">B&amp;N Storico</span>
+            </button>
+            <button type="button" data-dg-filter="color" onclick="dgSetFilter('color')"
+              class="dg-filter-btn font-mono text-xs px-3 py-1.5 rounded border border-gold/40 bg-racing/70 text-ivory hover:border-gold uppercase tracking-wider transition">
+              <span data-dg-i18n="filterColor">Colori &amp; Tavole</span>
+            </button>
+          </div>
 
-                <!-- Desktop
+          <select id="dg-lang-select" onchange="window.setDagradaDeskLang(this.value)" aria-label="Lingua Tavolo Dagrada"
+            class="font-mono text-xs bg-racing text-gold border border-gold/50 rounded px-2.5 py-1.5 uppercase cursor-pointer">
+            <option value="it">IT</option>
+            <option value="en">EN</option>
+            <option value="de">DE</option>
+            <option value="es">ES</option>
+            <option value="ru">RU</option>
+            <option value="zh">ZH</option>
+            <option value="ar">AR</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Piano di lavoro: Visore centrale animato + 5 coppie Foto/Tavola + Appunto -->
+      <div class="dg-workbench-stage grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+
+        <!-- VISORE CENTRALE CON FOTO ANIMATA + VIDEO YOUTUBE SU CLIC -->
+        <div class="dg-center-rig md:col-span-2 bg-anthracite/95 p-3 rounded-lg border border-gold/40 shadow-2xl">
+          <div class="flex items-center justify-between font-mono text-[11px] text-gold mb-2 px-1">
+            <span class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-red-600 inline-block"></span>
+              <span data-dg-i18n="rigLabel">VISORE CENTRALE · DOCUMENTARIO PETROLICIOUS</span>
+            </span>
+            <span>08:06</span>
+          </div>
+
+          <div id="dg-video-screen" onclick="dgStartVideo()"
+            class="dg-video-stage relative w-full aspect-video rounded overflow-hidden bg-black cursor-pointer group">
+            <img src="https://i.ytimg.com/vi/IJJdDjLxTm8/maxresdefault.jpg"
+              alt="1949 Dagrada-Giannini 750 Sport"
+              class="dg-animated-photo w-full h-full object-cover opacity-85">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent flex flex-col items-center justify-center p-4 text-center">
+              <button type="button" aria-label="Avvia documentario Dagrada 750 Sport"
+                class="dg-tacho-btn flex items-center justify-center mb-3">
+                <i class="fa-solid fa-play text-gold text-xl ml-1"></i>
+              </button>
+              <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-gold" data-dg-i18n="videoBadge">
+                FOTO ANIMATA · CLICCA PER AVVIARE IL VIDEO
+              </span>
+              <h3 class="font-serif text-lg sm:text-xl text-ivory mt-1">
+                The Missing Link: Dagrada-Giannini 750 Sport (1949)
+              </h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- COPPIA 1 (B&N STORICO): MILLE MIGLIA & ASSO "ROBUR" -->
+        <article data-dg-id="0" data-dg-style="bw" onclick="dgOpenModal(0)"
+          class="dg-pair-card dg-slot-1 grid grid-cols-[135px_1fr] sm:grid-cols-[150px_1fr] gap-2.5 items-stretch">
+          <div class="dg-polaroid-box dg-photo-bw flex flex-col justify-between">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-black rounded-xs">
+              <img src="https://images.fineartamerica.com/images/artworkimages/mediumlarge/2/1960s-rainy-pit-stop-at-le-mans-retrographs.jpg"
+                alt="Corsa storica in bianco e nero ai box" class="w-full h-full object-cover">
+            </div>
+            <span class="font-mono text-[10px] uppercase tracking-wider text-stone-700 mt-1.5 block text-center">
+              B&amp;N · 1949–53
+            </span>
+          </div>
+          <div class="dg-anecdote-note p-3 rounded-xs flex flex-col justify-between">
+            <div>
+              <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-red-700 mb-1" data-dg-i18n="c0_tag">
+                L'ASSO "ROBUR" · BORDONI-BISLERI
+              </div>
+              <h4 class="font-serif text-sm font-bold leading-snug mb-1" data-dg-i18n="c0_title">
+                Dal caccia militare alla 750 Sport
+              </h4>
+              <p class="font-hand text-base leading-tight" data-dg-i18n="c0_note">
+                Primo pilota e proprietario fu Franco Bordoni-Bisleri ("Robur"), asso dell'aviazione in Nord Africa: portò in pista la leggerezza e il coraggio dei velivoli.
+              </p>
+            </div>
+            <span class="font-mono text-[10px] text-stone-600 mt-2 block" data-dg-i18n="inspectHint">[ Clicca per scheda ]</span>
+          </div>
+        </article>
+
+        <!-- COPPIA 2 (COLORI): 340 KG & RAPPORTO PESO/POTENZA -->
+        <article data-dg-id="1" data-dg-style="color" onclick="dgOpenModal(1)"
+          class="dg-pair-card dg-slot-2 grid grid-cols-[135px_1fr] sm:grid-cols-[150px_1fr] gap-2.5 items-stretch">
+          <div class="dg-polaroid-box dg-photo-color flex flex-col justify-between">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-black rounded-xs">
+              <img src="https://i.redd.it/s19iwoon3mnf1.jpg"
+                alt="Dagrada-Giannini 750 Sport rossa" class="w-full h-full object-cover">
+            </div>
+            <span class="font-mono text-[10px] uppercase tracking-wider text-red-700 font-bold mt-1.5 block text-center">
+              COLORE · 340 KG
+            </span>
+          </div>
+          <div class="dg-anecdote-note p-3 rounded-xs flex flex-col justify-between">
+            <div>
+              <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-red-700 mb-1" data-dg-i18n="c1_tag">
+                PESO PIUMA · ~60 CV
+              </div>
+              <h4 class="font-serif text-sm font-bold leading-snug mb-1" data-dg-i18n="c1_title">
+                Rivetti a mano e 5,6 kg/CV
+              </h4>
+              <p class="font-hand text-base leading-tight" data-dg-i18n="c1_note">
+                Carrozzeria battuta a mano con segni di martello visibili e rivettatura aeronautica: ~340 kg e motore Giannini 750 con rapporto peso/potenza degno di una Jaguar C-Type.
+              </p>
+            </div>
+            <span class="font-mono text-[10px] text-stone-600 mt-2 block" data-dg-i18n="inspectHint">[ Clicca per scheda ]</span>
+          </div>
+        </article>
+
+        <!-- COPPIA 3 (B&N STORICO): AVVIAMENTO MANUALE SENZA CHOKE -->
+        <article data-dg-id="2" data-dg-style="bw" onclick="dgOpenModal(2)"
+          class="dg-pair-card dg-slot-3 grid grid-cols-[135px_1fr] sm:grid-cols-[150px_1fr] gap-2.5 items-stretch">
+          <div class="dg-polaroid-box dg-photo-bw flex flex-col justify-between">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-black rounded-xs">
+              <img src="https://www.dannatavintage.com/wp-content/uploads/2023/10/Dagrada-3.jpg"
+                alt="Scatto storico officina e corse Dagrada" class="w-full h-full object-cover">
+            </div>
+            <span class="font-mono text-[10px] uppercase tracking-wider text-stone-700 mt-1.5 block text-center">
+              B&amp;N · OFFICINA
+            </span>
+          </div>
+          <div class="dg-anecdote-note p-3 rounded-xs flex flex-col justify-between">
+            <div>
+              <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-red-700 mb-1" data-dg-i18n="c2_tag">
+                MECCANICA PURA · NO CHOKE
+              </div>
+              <h4 class="font-serif text-sm font-bold leading-snug mb-1" data-dg-i18n="c2_title">
+                L'accensione manuale nel cofano
+              </h4>
+              <p class="font-hand text-base leading-tight" data-dg-i18n="c2_note">
+                Senza aria (choke): si apre il cofano, si riempiono a mano i carburatori, si attende la pompa benzina e si accelera dal vano motore tirando una leva interna.
+              </p>
+            </div>
+            <span class="font-mono text-[10px] text-stone-600 mt-2 block" data-dg-i18n="inspectHint">[ Clicca per scheda ]</span>
+          </div>
+        </article>
+
+        <!-- COPPIA 4 (COLORI): FORMULA JUNIOR & TESTATA CROSS-FLOW -->
+        <article data-dg-id="3" data-dg-style="color" onclick="dgOpenModal(3)"
+          class="dg-pair-card dg-slot-4 grid grid-cols-[135px_1fr] sm:grid-cols-[150px_1fr] gap-2.5 items-stretch">
+          <div class="dg-polaroid-box dg-photo-color flex flex-col justify-between">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-black rounded-xs">
+              <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Dagrada-Lancia_F._Junior.jpg/1280px-Dagrada-Lancia_F._Junior.jpg?utm_source=it.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+                alt="Dagrada-Lancia Formula Junior" class="w-full h-full object-cover">
+            </div>
+            <span class="font-mono text-[10px] uppercase tracking-wider text-red-700 font-bold mt-1.5 block text-center">
+              COLORE · MONZA 1960
+            </span>
+          </div>
+          <div class="dg-anecdote-note p-3 rounded-xs flex flex-col justify-between">
+            <div>
+              <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-red-700 mb-1" data-dg-i18n="c3_tag">
+                FORMULA JUNIOR · BAGHETTI
+              </div>
+              <h4 class="font-serif text-sm font-bold leading-snug mb-1" data-dg-i18n="c3_title">
+                Testata Cross-Flow su base Lancia
+              </h4>
+              <p class="font-hand text-base leading-tight" data-dg-i18n="c3_note">
+                Su base Lancia Appia 1.090 cc, Dagrada ridisegnò la testata a flussi incrociati: con Giancarlo Baghetti vinse a Monza nel 1960 e chiuse 4° nel Campionato Italiano.
+              </p>
+            </div>
+            <span class="font-mono text-[10px] text-stone-600 mt-2 block" data-dg-i18n="inspectHint">[ Clicca per scheda ]</span>
+          </div>
+        </article>
+
+        <!-- COPPIA 5 (COLORI / TAVOLA PROGETTO): PALMARÈS & NUOVI STUDI -->
+        <article data-dg-id="4" data-dg-style="color" onclick="dgOpenModal(4)"
+          class="dg-pair-card dg-slot-5 md:col-span-2 grid grid-cols-[135px_1fr] sm:grid-cols-[155px_1fr] gap-2.5 items-stretch">
+          <div class="dg-polaroid-box dg-photo-color flex flex-col justify-between">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-black rounded-xs">
+              <img src="https://cdn.shopify.com/s/files/1/0905/5702/2506/files/MC_04043.jpg?v=1748529513"
+                alt="Dagrada 750 Sport in azione su circuito" class="w-full h-full object-cover">
+            </div>
+            <span class="font-mono text-[10px] uppercase tracking-wider text-amber-800 font-bold mt-1.5 block text-center">
+              PROGETTO · 34 GARE
+            </span>
+          </div>
+          <div class="dg-blueprint-note p-3 rounded-xs flex flex-col justify-between">
+            <div>
+              <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-sky-300 mb-1" data-dg-i18n="c4_tag">
+                PALMARÈS 1949–1953 · NUOVI MODELLI
+              </div>
+              <h4 class="font-serif text-sm font-bold leading-snug text-white mb-1" data-dg-i18n="c4_title">
+                17 podi, 11 vittorie e tavole Dagrada
+              </h4>
+              <p class="font-hand text-base leading-tight text-sky-100" data-dg-i18n="c4_note">
+                In 34 gare (1949–1953) la 750 Sport colse 17 podi e 11 vittorie con soli 750 cc. Base ideale per le nuove tavole ibride (foto + arte + meccanica) firmate Dagrada.
+              </p>
+            </div>
+            <span class="font-mono text-[10px] text-sky-300 mt-2 block" data-dg-i18n="inspectHint">[ Clicca per scheda ]</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- MODALE SCHEDA TECNICA COMPLETA AL CLIC -->
+    <div id="dg-detail-modal" onclick="dgBackdropClose(event)"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-xs p-4">
+      <div class="bg-ivory text-anthracite border-2 border-gold rounded-xl max-w-2xl w-full p-6 relative shadow-2xl">
+        <button type="button" onclick="dgCloseModal()" aria-label="Chiudi scheda"
+          class="absolute top-4 right-4 w-8 h-8 rounded-full border border-anthracite/30 hover:border-red-700 hover:text-red-700 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <span id="dg-m-badge" class="font-mono text-xs uppercase tracking-widest text-gold-dark font-bold block"></span>
+        <h3 id="dg-m-title" class="font-serif text-2xl text-racing mt-1 mb-3"></h3>
+        <img id="dg-m-img" src="" alt="" class="w-full h-56 object-cover rounded-lg border border-gold/30 mb-4">
+        <p id="dg-m-story" class="text-sm sm:text-base leading-relaxed text-anthracite/90 mb-4"></p>
+        <div id="dg-m-specs" class="font-mono text-xs bg-racing text-ivory rounded-lg p-3.5 border border-gold/40"></div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const DG_ITEMS = [
+        {
+          badge: 'ARCHIVIO STORICO · MILLE MIGLIA & GARE 1949–1953',
+          title: 'Franco Bordoni-Bisleri ("Robur") e l'anima aeronautica',
+          img: 'https://images.fineartamerica.com/images/artworkimages/mediumlarge/2/1960s-rainy-pit-stop-at-le-mans-retrographs.jpg',
+          story: 'Il primo proprietario e pilota più celebre della 1949 Dagrada-Giannini 750 Sport fu Franco Bordoni-Bisleri ("Robur", dal latino forza, suo nome di battaglia nella Seconda Guerra Mondiale in Nord Africa). Il dialogo diretto tra il pilota-aviatore e il costruttore milanese Angelo Dagrada trasferì sull'asfalto la ricerca della leggerezza e la concretezza tecnica delle macchine volanti.',
+          specs: 'MODELLO: Dagrada-Giannini 750 Sport (1949) · PILOTA: Franco Bordoni-Bisleri ("Robur") · COSTRUTTORE: Angelo Dagrada (Milano)'
+        },
+        {
+          badge: 'INGEGNERIA & PESO · 340 KG',
+          title: 'Carrozzeria battuta a mano e rapporto peso/potenza da 5,6 kg/CV',
+          img: 'https://i.redd.it/s19iwoon3mnf1.jpg',
+          story: 'L'intera carrozzeria era battuta a mano con i segni dei colpi di martello ancora visibili e rivettature ispirate all'ingegneria aeronautica. Con un peso intorno ai 340 kg e il motore Giannini 750cc (con testata Siata) da circa 60 CV, il rapporto peso/potenza rivaleggiava con sportive blasonate dell'epoca come la Jaguar C-Type.',
+          specs: 'PESO A SECCO: ~340 kg · MOTORE: Giannini 750cc (testata Siata) · POTENZA: ~60 CV · RAPPORTO: ~5,6 kg/CV'
+        },
+        {
+          badge: 'ANEDDOTO D'OFFICINA · AVVIAMENTO SENZA CHOKE',
+          title: 'Il rito meccanico prima di scendere in strada o in pista',
+          img: 'https://www.dannatavintage.com/wp-content/uploads/2023/10/Dagrada-3.jpg',
+          story: 'Priva di aria (choke), la vettura richiedeva una procedura tutta manuale: aprire il cofano, riempire manualmente i carburatori, attendere il ripristino tramite pompa benzina e accelerare direttamente dal vano motore tirando una leva dall'abitacolo. Un'esperienza meccanica diretta e immediata.',
+          specs: 'SISTEMA: Avviamento manuale senza choke · CARBURATORI: Riempimento diretto + pompa benzina · COMANDO: Leva interna + gas dal vano'
+        },
+        {
+          badge: 'MONOPOSTO · FORMULA JUNIOR (1959–1961)',
+          title: 'Dagrada-Lancia Formula Junior e testata Cross-Flow a Monza',
+          img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Dagrada-Lancia_F._Junior.jpg/1280px-Dagrada-Lancia_F._Junior.jpg?utm_source=it.wikipedia.org&utm_campaign=index&utm_content=thumbnail',
+          story: 'Su telaio tubolare e base propulsiva Lancia Appia (1.090 cc), Angelo Dagrada riprogettò la testata in alluminio a flussi incrociati (cross-flow) con aspirazione e scarichi sdoppiati. Guidata da un giovane Giancarlo Baghetti, ottenne una vittoria a Monza nel 1960 e il 4° posto assoluto nel Campionato Italiano.',
+          specs: 'CATEGORIA: Formula Junior · BASE MOTORE: Lancia Appia 1.090 cc con testata Cross-Flow Dagrada · RISULTATO: Vittoria a Monza (1960) con Giancarlo Baghetti'
+        },
+        {
+          badge: 'PALMARÈS & TAVOLE IBRIDE DAGRADA',
+          title: '34 gare, 17 podi, 11 vittorie e studio nuove tavole del marchio',
+          img: 'https://cdn.shopify.com/s/files/1/0905/5702/2506/files/MC_04043.jpg?v=1748529513',
+          story: 'Tra il 1949 e il 1953 la 750 Sport disputò 34 gare raccogliendo 17 podi e 11 vittorie tra classe e assoluta nella categoria 750cc ("Etceterini"). Sul sito, questi dati guidano le nuove tavole che fondono fotografia, arte digitale e spaccato meccanico con la palette Dagrada.',
+          specs: 'BILANCIO 1949–1953: 34 gare · 17 podi · 11 vittorie · FORMATO TAVOLE: Foto + Arte Digitale + Meccanica (palette Dagrada)'
+        }
+      ];
+
+      const DG_I18N = {
+        it: {
+          stamp: 'OFFICINA ANGELO DAGRADA · MILANO · ARCHIVIO & PROGETTI',
+          title: 'Il Tavolo del Progettista',
+          filterAll: 'Tutti (5)',
+          filterBW: 'B&N Storico',
+          filterColor: 'Colori & Tavole',
+          rigLabel: 'VISORE CENTRALE · DOCUMENTARIO PETROLICIOUS',
+          videoBadge: 'FOTO ANIMATA · CLICCA PER AVVIARE IL VIDEO',
+          inspectHint: '[ Clicca per scheda ]',
+          c0_tag: 'L\'ASSO "ROBUR" · BORDONI-BISLERI',
+          c0_title: 'Dal caccia militare alla 750 Sport',
+          c0_note: 'Primo pilota e proprietario fu Franco Bordoni-Bisleri ("Robur"), asso dell\'aviazione in Nord Africa: portò in pista la leggerezza e il coraggio dei velivoli.',
+          c1_tag: 'PESO PIUMA · ~60 CV',
+          c1_title: 'Rivetti a mano e 5,6 kg/CV',
+          c1_note: 'Carrozzeria battuta a mano con segni di martello visibili e rivettatura aeronautica: ~340 kg e motore Giannini 750 con rapporto peso/potenza degno di una Jaguar C-Type.',
+          c2_tag: 'MECCANICA PURA · NO CHOKE',
+          c2_title: 'L\'accensione manuale nel cofano',
+          c2_note: 'Senza aria (choke): si apre il cofano, si riempiono a mano i carburatori, si attende la pompa benzina e si accelera dal vano motore tirando una leva interna.',
+          c3_tag: 'FORMULA JUNIOR · BAGHETTI',
+          c3_title: 'Testata Cross-Flow su base Lancia',
+          c3_note: 'Su base Lancia Appia 1.090 cc, Dagrada ridisegnò la testata a flussi incrociati: con Giancarlo Baghetti vinse a Monza nel 1960 e chiuse 4° nel Campionato Italiano.',
+          c4_tag: 'PALMARÈS 1949–1953 · NUOVI MODELLI',
+          c4_title: '17 podi, 11 vittorie e tavole Dagrada',
+          c4_note: 'In 34 gare (1949–1953) la 750 Sport colse 17 podi e 11 vittorie con soli 750 cc. Base ideale per le nuove tavole ibride (foto + arte + meccanica) firmate Dagrada.'
+        },
+        en: {
+          stamp: 'ANGELO DAGRADA WORKSHOP · MILAN · ARCHIVE & PROJECTS',
+          title: 'The Designer\'s Workbench',
+          filterAll: 'All (5)',
+          filterBW: 'Historic B&W',
+          filterColor: 'Color & Plates',
+          rigLabel: 'CENTER VIEWER · PETROLICIOUS DOCUMENTARY',
+          videoBadge: 'ANIMATED STILL · CLICK TO PLAY VIDEO',
+          inspectHint: '[ Click for spec sheet ]',
+          c0_tag: 'WWII ACE "ROBUR" · BORDONI-BISLERI',
+          c0_title: 'From fighter aircraft to 750 Sport',
+          c0_note: 'First owner and driver Franco Bordoni-Bisleri ("Robur"), a WWII North Africa fighter ace, brought aviation lightness and racing spirit together with Dagrada.',
+          c1_tag: 'FEATHERWEIGHT · ~60 HP',
+          c1_title: 'Hand-hammered rivets & 5.6 kg/hp',
+          c1_note: 'Hand-hammered body showing individual hammer marks and aircraft-style riveting: ~340 kg and Giannini 750 engine with Jaguar C-Type-like power-to-weight.',
+          c2_tag: 'PURE MECHANICS · NO CHOKE',
+          c2_title: 'Manual engine-bay starting ritual',
+          c2_note: 'No choke: open the hood, manually fill the carburetors, let the fuel pump prime, and rev from the engine bay while pulling an interior lever.',
+          c3_tag: 'FORMULA JUNIOR · BAGHETTI',
+          c3_title: 'Cross-Flow head on Lancia architecture',
+          c3_note: 'Built around a Lancia Appia 1,090 cc base, Dagrada engineered a cross-flow head; Giancarlo Baghetti won at Monza in 1960 and placed 4th in the Italian Championship.',
+          c4_tag: 'RECORD 1949–1953 · NEW DAGRADA PLATES',
+          c4_title: '17 podiums, 11 wins & Dagrada plates',
+          c4_note: 'Across 34 races (1949–1953) the 750 Sport took 17 podiums and 11 wins from 750 cc—inspiring our hybrid photo + digital art + mechanical plates.'
+        },
+        de: {
+          stamp: 'WERKSTATT ANGELO DAGRADA · MAILAND · ARCHIV & PROJEKTE',
+          title: 'Der Arbeitstisch des Konstrukteurs',
+          filterAll: 'Alle (5)',
+          filterBW: 'S/W Archiv',
+          filterColor: 'Farbe & Tafeln',
+          rigLabel: 'ZENTRALER MONITOR · PETROLICIOUS DOKU',
+          videoBadge: 'ANIMIERTES FOTO · KLICKEN ZUM STARTEN',
+          inspectHint: '[ Klicken für Datenblatt ]',
+          c0_tag: 'JAGDFLIEGER "ROBUR" · BORDONI-BISLERI',
+          c0_title: 'Vom Kampfflugzeug zum 750 Sport',
+          c0_note: 'Erster Besitzer Franco Bordoni-Bisleri ("Robur"), Jagdflieger-Ass in Nordafrika, verband Luftfahrt-Leichtbau und Rennsport mit Angelo Dagrada.',
+          c1_tag: 'LEICHTBAU · ~60 PS',
+          c1_title: 'Handgedengelt, Nietung & 5,6 kg/PS',
+          c1_note: 'Sichtbare Hammerschläge und Flugzeug-Nietung: rund 340 kg Leergewicht und Giannini-750-Motor mit einem Leistungsgewicht nahe einer Jaguar C-Type.',
+          c2_tag: 'PURE MECHANIK · OHNE CHOKE',
+          c2_title: 'Manuelles Starten im Motorraum',
+          c2_note: 'Kein Choke: Haube öffnen, Vergaser manuell füllen, Benzinpumpe nachlaufen lassen und im Motorraum Gas geben, während innen ein Hebel gezogen wird.',
+          c3_tag: 'FORMULA JUNIOR · BAGHETTI',
+          c3_title: 'Cross-Flow-Zylinderkopf auf Lancia-Basis',
+          c3_note: 'Auf Basis der Lancia Appia (1.090 ccm) entwickelte Dagrada einen Cross-Flow-Kopf; Giancarlo Baghetti siegte 1960 in Monza und wurde 4. der Italienischen Meisterschaft.',
+          c4_tag: 'BILANZ 1949–1953 · NEUE DAGRADA-TAFELN',
+          c4_title: '17 Podien, 11 Siege & neue Werkstafeln',
+          c4_note: 'In 34 Rennen (1949–1953) holte der 750 Sport 17 Podien und 11 Siege – Grundlage für unsere neuen Tafeln aus Foto, Kunst und Mechanik im Dagrada-Farbklima.'
+        },
+        es: {
+          stamp: 'TALLER ANGELO DAGRADA · MILÁN · ARCHIVO Y PROYECTOS',
+          title: 'La Mesa del Proyectista',
+          filterAll: 'Todos (5)',
+          filterBW: 'B/N Histórico',
+          filterColor: 'Color y Láminas',
+          rigLabel: 'VISOR CENTRAL · DOCUMENTAL PETROLICIOUS',
+          videoBadge: 'FOTO ANIMADA · CLIC PARA REPRODUCIR',
+          inspectHint: '[ Clic para ficha ]',
+          c0_tag: 'AS "ROBUR" · BORDONI-BISLERI',
+          c0_title: 'Del avión de caza al 750 Sport',
+          c0_note: 'Su primer propietario y piloto, Franco Bordoni-Bisleri ("Robur"), as de la aviación en el norte de África, llevó la ligereza aeronáutica a las carreras.',
+          c1_tag: 'PESO PLUMA · ~60 CV',
+          c1_title: 'Martillado a mano, remaches y 5,6 kg/CV',
+          c1_note: 'Carrocería batida a mano con marcas de martillo y remachado aeronáutico: ~340 kg y motor Giannini 750 con relación peso/potencia cercana a un Jaguar C-Type.',
+          c2_tag: 'MECÁNICA PURA · SIN ESTÁRTER',
+          c2_title: 'Arranque manual desde el vano motor',
+          c2_note: 'Sin estárter (choke): abrir el capó, llenar a mano los carburadores, esperar la bomba de combustible y acelerar desde el motor tirando de una palanca interior.',
+          c3_tag: 'FORMULA JUNIOR · BAGHETTI',
+          c3_title: 'Culata Cross-Flow sobre base Lancia',
+          c3_note: 'Sobre base Lancia Appia 1.090 cc, Dagrada diseñó una culata cross-flow; Giancarlo Baghetti ganó en Monza en 1960 y fue 4.º en el Campeonato Italiano.',
+          c4_tag: 'PALMARÉS 1949–1953 · NUEVAS LÁMINAS',
+          c4_title: '17 podios, 11 victorias y láminas Dagrada',
+          c4_note: 'En 34 carreras (1949–1953) el 750 Sport sumó 17 podios y 11 victorias con 750 cc, inspirando las nuevas láminas de foto, arte y mecánica con colores Dagrada.'
+        },
+        ru: {
+          stamp: 'МАСТЕРСКАЯ АНДЖЕЛО ДАГРАДА · МИЛАН · АРХИВ И ПРОЕКТЫ',
+          title: 'Рабочий стол конструктора',
+          filterAll: 'Все (5)',
+          filterBW: 'Ч/Б Архив',
+          filterColor: 'Цвет и Планшеты',
+          rigLabel: 'ЦЕНТРАЛЬНЫЙ ЭКРАН · ФИЛЬМ PETROLICIOUS',
+          videoBadge: 'АНИМИРОВАННОЕ ФОТО · НАЖМИТЕ ДЛЯ ВИДЕО',
+          inspectHint: '[ Нажмите для справки ]',
+          c0_tag: 'АС «ROBUR» · БОРДОНИ-БИСЛЕРИ',
+          c0_title: 'От истребителя к 750 Sport',
+          c0_note: 'Первый владелец и гонщик Франко Бордони-Бизлери («Robur»), ас авиации в Северной Африке, перенёс авиационную лёгкость в автоспорт вместе с Даграда.',
+          c1_tag: 'СВЕРХЛЁГКИЙ · ~60 Л.С.',
+          c1_title: 'Ручная выколотка, заклёпки и 5,6 кг/л.с.',
+          c1_note: 'Кузов выколочен вручную с видимыми следами молотка и авиационной клёпкой: ~340 кг и мотор Giannini 750 с энерговооружённостью уровня Jaguar C-Type.',
+          c2_tag: 'ЧИСТАЯ МЕХАНИКА · БЕЗ ПОДСОСА',
+          c2_title: 'Ручной запуск из моторного отсека',
+          c2_note: 'Без воздушной заслонки: открыть капот, вручную наполнить карбюраторы, дождаться подкачки насосом и дать газ из моторного отсека, потянув рычаг из салона.',
+          c3_tag: 'FORMULA JUNIOR · БАГЕТТИ',
+          c3_title: 'Головка Cross-Flow на базе Lancia',
+          c3_note: 'На базе Lancia Appia 1090 см³ Даграда создал головку cross-flow; Джанкарло Багетти выиграл в Монце в 1960 году и стал 4-м в чемпионате Италии.',
+          c4_tag: 'РЕЗУЛЬТАТЫ 1949–1953 · НОВЫЕ ПЛАНШЕТЫ',
+          c4_title: '17 подиумов, 11 побед и планшеты Dagrada',
+          c4_note: 'В 34 гонках (1949–1953) 750 Sport завоевал 17 подиумов и 11 побед на 750 см³ — основа новых планшетов (фото + арт + механика) в цветах Dagrada.'
+        },
+        zh: {
+          stamp: '安杰洛·达格拉达工坊 · 米兰 · 档案与企划',
+          title: '设计师工作台',
+          filterAll: '全部 (5)',
+          filterBW: '黑白典藏',
+          filterColor: '彩色与图板',
+          rigLabel: '中央视窗 · PETROLICIOUS 纪录片',
+          videoBadge: '动态画面 · 点击播放视频',
+          inspectHint: '[ 点击查看档案 ]',
+          c0_tag: '王牌飞行员 "ROBUR" · 博尔多尼-比斯莱里',
+          c0_title: '从战机到 750 Sport 赛车',
+          c0_note: '首位车主兼车手 Franco Bordoni-Bisleri（代号“Robur”）是二战北非空战王牌，将航空轻量化理念与达格拉达的造车技艺结合。',
+          c1_tag: '极致轻量 · 约 60 马力',
+          c1_title: '手工锤打铆接与 5.6 公斤/马力',
+          c1_note: '车身全手工敲制并保留锤痕与航空式铆接，整车约 340 公斤，搭配 Giannini 750 引擎，功重比可媲美当时的 Jaguar C-Type。',
+          c2_tag: '纯粹机械 · 无阻风门',
+          c2_title: '发动机舱内的手动启动仪式',
+          c2_note: '没有阻风门：掀起引擎盖、手动注满化油器、等待油泵供油，再在舱内加油门并配合车内拉杆启动。',
+          c3_tag: 'FORMULA JUNIOR · 巴盖蒂',
+          c3_title: '蓝旗亚架构上的 Cross-Flow 缸盖',
+          c3_note: '基于 Lancia Appia 1090cc 打造横流（cross-flow）缸盖；Giancarlo Baghetti 于 1960 年在蒙扎夺冠并获意大利锦标赛第四名。',
+          c4_tag: '1949–1953 战绩 · 全新达格拉达图板',
+          c4_title: '17 次登台、11 场胜利与全新图板',
+          c4_note: '1949–1953 年间 750 Sport 参加 34 场比赛获 17 次登台与 11 场胜利，也为融合摄影、数字艺术与机械剖面的新图板奠定基础。'
+        },
+        ar: {
+          stamp: 'ورشة أنجيلو داغرادا · ميلانو · الأرشيف والمشاريع',
+          title: 'طاولة المصمم الهندسية',
+          filterAll: 'الكل (5)',
+          filterBW: 'أبيض وأسود تاريخي',
+          filterColor: 'ألوان ولوحات',
+          rigLabel: 'العرض المركزي · وثائقي PETROLICIOUS',
+          videoBadge: 'صورة متحركة · انقر لتشغيل الفيديو',
+          inspectHint: '[ انقر للبطاقة الفنية ]',
+          c0_tag: 'طيار حربي "ROBUR" · بوردوني بيسليري',
+          c0_title: 'من طائرات القتال إلى 750 سبورت',
+          c0_note: 'كان المالك والسائق الأول فرانكو بوردوني بيسليري ("Robur") طياراً مقاتلاً في شمال أفريقيا، فنقل خفة الطيران وروح السباق إلى مشروع داغرادا.',
+          c1_tag: 'وزن خفيف · ~60 حصاناً',
+          c1_title: 'طرق يدوي وبرشام ونسبة 5.6 كغ/حصان',
+          c1_note: 'هيكل مطروق يدوياً بآثار المطرقة وبرشام مستوحى من الطيران بوزن يقارب 340 كغ ومحرك Giannini 750 بنسبة قوة إلى وزن تضاهي جاكوار C-Type.',
+          c2_tag: 'ميكانيك خالص · بدون خانق (Choke)',
+          c2_title: 'طقوس التشغيل اليدوي من حيز المحرك',
+          c2_note: 'بدون خانق هواء: يُفتح الغطاء وتُملأ المكربنات يدوياً ثم تُنتظر مضخة الوقود ويُعطى البنزين من حيز المحرك مع سحب رافعة داخلية.',
+          c3_tag: 'فورمولا جونيور · باغيتي',
+          c3_title: 'رأس Cross-Flow على قاعدة لانشيا',
+          c3_note: 'على قاعدة Lancia Appia سعة 1090 سم³ صمم داغرادا رأس أسطوانات بتدفق متقاطع، وفاز جيانكارلو باغيتي في مونزا عام 1960 وحل رابعاً في بطولة إيطاليا.',
+          c4_tag: 'سجل 1949–1953 · لوحات داغرادا الجديدة',
+          c4_title: '17 منصة تتويج و11 فوزاً ولوحات فنية',
+          c4_note: 'في 34 سباقاً (1949–1953) حققت 750 سبورت 17 منصة تتويج و11 فوزاً، لتُلهم لوحاتنا الجديدة التي تمزج الصورة والفن الرقمي والميكانيك بألوان داغرادا.'
+        }
+      };
+
+      window.dgStartVideo = function () {
+        const screen = document.getElementById('dg-video-screen');
+        if (!screen) return;
+        screen.onclick = null;
+        screen.classList.remove('cursor-pointer');
+        screen.innerHTML =
+          '<iframe src="https://www.youtube.com/embed/IJJdDjLxTm8?autoplay=1&rel=0&modestbranding=1" ' +
+          'title="The Missing Link: Dagrada 750 Sport" ' +
+          'class="w-full h-full border-0" ' +
+          'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" ' +
+          'allowfullscreen></iframe>';
+      };
+
+      window.dgSetFilter = function (mode) {
+        document.querySelectorAll('#dagrada-desk-section .dg-filter-btn').forEach(btn => {
+          const active = btn.getAttribute('data-dg-filter') === mode;
+          btn.classList.toggle('bg-gold', active);
+          btn.classList.toggle('text-racing', active);
+          btn.classList.toggle('font-bold', active);
+          btn.classList.toggle('bg-racing/70', !active);
+          btn.classList.toggle('text-ivory', !active);
+        });
+
+        document.querySelectorAll('#dagrada-desk-section .dg-pair-card').forEach(card => {
+          const style = card.getAttribute('data-dg-style');
+          const match = mode === 'all' || style === mode;
+          card.classList.toggle('dg-dimmed', !match);
+        });
+      };
+
+      window.dgOpenModal = function (index) {
+        const item = DG_ITEMS[index];
+        const modal = document.getElementById('dg-detail-modal');
+        if (!item || !modal) return;
+
+        document.getElementById('dg-m-badge').textContent = item.badge;
+        document.getElementById('dg-m-title').textContent = item.title;
+        const imgEl = document.getElementById('dg-m-img');
+        imgEl.src = item.img;
+        imgEl.alt = item.title;
+        document.getElementById('dg-m-story').textContent = item.story;
+        document.getElementById('dg-m-specs').textContent = item.specs;
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      };
+
+      window.dgCloseModal = function () {
+        const modal = document.getElementById('dg-detail-modal');
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      };
+
+      window.dgBackdropClose = function (event) {
+        if (event.target && event.target.id === 'dg-detail-modal') {
+          window.dgCloseModal();
+        }
+      };
+
+      window.setDagradaDeskLang = function (lang) {
+        const section = document.getElementById('dagrada-desk-section');
+        if (!section) return;
+        const code = (lang || 'it').toLowerCase().slice(0, 2);
+        const dict = DG_I18N[code] || DG_I18N.it;
+
+        section.setAttribute('dir', code === 'ar' ? 'rtl' : 'ltr');
+        section.querySelectorAll('[data-dg-i18n]').forEach(el => {
+          const key = el.getAttribute('data-dg-i18n');
+          if (dict[key]) {
+            el.textContent = dict[key];
+          }
+        });
+      };
+    })();
+  </script>
+</body>
+</html>
