@@ -69,7 +69,7 @@ body,.edition{background:#2b1d16}.edition{background:linear-gradient(112deg,#302
 @media(max-width:850px){.stage .paper{margin-left:-26px}.intro-hand{right:4%}.atelier-gallery figcaption{gap:4px}.finish-picker .swatches button,.finish-picker .swatches button[aria-pressed=true]{flex-basis:108px}}
 @media(max-width:690px){.intro-hand{position:relative;right:auto;bottom:auto;display:inline-block;margin-top:11px;font-size:27px}.intro::after{opacity:.22;background-size:auto 103%;background-position:92% center}.stage,.material-card{grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:38px}.tabs{gap:3px 13px;margin-bottom:20px}.tabs button,.tabs button[aria-selected=true]{font-size:17px}.stage .paper{margin:0 2px 6px 5px;padding:20px;transform:rotate(.8deg)}.atelier-gallery{margin:0 6px 0 1px;transform:rotate(-.65deg)}.atelier-gallery .tavola-foto{aspect-ratio:1.13}.material-figure{margin:9px 7px 0;transform:rotate(1deg)}.material-sheet{margin:4px 3px 5px;transform:rotate(-.7deg)}.palette{gap:7px}.preset{gap:6px}.preset span{width:100%}.boutique-item .product-photo{border-width:3px}}@media(max-width:370px){.stage .paper{padding:17px}.gallery-top button{font-size:.76rem;padding-inline:5px}.gallery-top>span{font-size:.55rem}.atelier-gallery figcaption{font-size:.68rem}.finish-picker .swatches{gap:4px}.finish-picker .swatches button,.finish-picker .swatches button[aria-pressed=true]{flex:0 1 112px}}
 @media(prefers-reduced-motion:reduce){.material-photo svg[data-painted=true]{animation:none}}
-</style></head>
+</style><script src="dagrada-locale.js"></script><script src="dagrada-locale-en.js"></script><style>.dg-lang-local{display:inline-block;font-size:.72rem;white-space:nowrap;letter-spacing:.08em}.dg-lang-local a[aria-current]{text-decoration:underline;text-underline-offset:.2em}</style><script>document.addEventListener('DOMContentLoaded',()=>{DagradaLocale.translate(DagradaEnglish.atelier);DagradaLocale.bind();});</script></head>
 <body>
 <header class="top"><div class="wrap bar"><a class="brand" href="./"><img src="stemma-dagrada.png" alt="">DAGRADA</a><nav class="atelier-nav" aria-label="Atelier"><a class="back" href="./#concept-cars">← I tre concept</a><a href="#boutique">Boutique ↓</a></nav></div></header>
 <main><section class="intro"><div class="wrap"><div class="kicker">DAGRADA · MILANO AUTOMOBILI</div><h1>Atelier</h1><p>Tela, cuoio e metallo sul banco. Scegli un materiale, poi guardalo sulla vettura.</p><span class="intro-hand" aria-hidden="true">Dal taglio, alla forma.</span></div></section>
@@ -110,6 +110,9 @@ body,.edition{background:#2b1d16}.edition{background:linear-gradient(112deg,#302
 <footer class="wrap"><a href="./#concept-cars">Schedario Concept 750</a><a href="investitori.html">Progetto DAGRADA</a><span>Gli abbinamenti e la compatibilità tecnica restano da verificare.</span></footer>
 <dialog id="zoom" aria-label="Immagine ingrandita"><form method="dialog"><button>Chiudi</button></form><div class="zoom-foto" id="zoom-img"></div></dialog>
 <script>
+const words = DagradaEnglish.atelier;
+const tr = value => DagradaLocale.active === 'en' && Object.hasOwn(words,value) ? words[value] : value;
+const localize = x => {if (Array.isArray(x)) {x.forEach((v,i)=>{x[i]=localize(v)});} else if(x&&typeof x==='object'){Object.keys(x).forEach(k=>{x[k]=localize(x[k])});} else if(typeof x==='string'){return tr(x)}return x;};
 const assets = {"trolley":"atelier-banco-trolley.webp","capote": "atelier-banco-capote.webp", "sedili": "atelier-banco-sedili.webp", "cerchi": "atelier-banco-cerchi.webp", "specchi": "atelier-banco-specchi.webp", "cruscotto": "atelier-banco-cruscotto.webp"};
 const D={
 capote:{tab:'Capote',n:'01',t:'Capote',p:'La tela cambia il carattere della linea. Sul profilo della Corsa si vede il punto in cui la capote incontra il vetro della portiera.',photo:'750 S Corsa · capote e profilo della portiera',alt:'Dettaglio della capote bordeaux della 750 S Corsa a contatto con il vetro',label:'Trama della tela',forms:['Grana fitta','Trama marcata'],colors:[['Tabacco','#8a603e'],['Bordò','#752b43'],['Grigio ardesia','#70747b'],['Nero inchiostro','#282927']],note:'La tenuta tra vetro e capote e l’ingombro a capote ripiegata vanno verificati sul prototipo.'},
@@ -129,7 +132,7 @@ function syncPhoto(){
  photoViewBtns.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.view===currentView)));
  $('tavola').dataset.view=currentView;
  $('tavola').innerHTML=currentView==='materiale'?materialPhoto('main-material-'+active).replace('<svg class="photo-svg"','<svg preserveAspectRatio="xMidYMid slice" class="photo-svg"'):carPhoto(active,'main');
- $('tavola-caption').textContent=currentView==='materiale'?'Sul banco · '+f[0]:d.photo+' · '+f[0];
+ $('tavola-caption').textContent=currentView==='materiale'?tr('Sul banco · ')+f[0]:d.photo+' · '+f[0];
 }
 photoViewBtns.forEach(b=>b.addEventListener('click',()=>{currentView=b.dataset.view;syncPhoto()}));
 function syncChoice(){
@@ -137,7 +140,7 @@ function syncChoice(){
  $('active-finish').textContent=d.colors[cfg.color][0];
  document.querySelectorAll('#colori button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.color)===cfg.color)));
  syncPhoto();syncBoutique();syncMaterial();
- $('riepilogo').textContent=[palettes[model][variant].name,...Object.entries(D).map(([k,v])=>v.tab+': '+v.colors[state[k].color][0]),'Cappello: '+$('cap-finish').textContent,'Guanti: '+$('glove-finish').textContent].join('\n');
+ $('riepilogo').textContent=[palettes[model][variant].name,...Object.entries(D).map(([k,v])=>v.tab+': '+v.colors[state[k].color][0]),tr('Cappello: ')+$('cap-finish').textContent,tr('Guanti: ')+$('glove-finish').textContent].join('\n');
  $('esito').textContent='';
 }
 function finishButton(d,i,opt){
@@ -145,7 +148,7 @@ function finishButton(d,i,opt){
  const sw=document.createElement('i');sw.setAttribute('aria-hidden','true');sw.style.setProperty('--chip',d.colors[i][1]);
  const label=document.createElement('span');label.textContent=d.colors[i][0];
  b.append(sw,label);
- if(opt){const small=document.createElement('small');small.textContent='Di palette';label.append(small);}
+ if(opt){const small=document.createElement('small');small.textContent=tr('Di palette');label.append(small);}
  b.addEventListener('click',()=>{state[active].color=i;syncChoice()});
  return b;
 }
@@ -153,7 +156,7 @@ function render(k,animate=true){
  if(!Object.hasOwn(D,k))return;active=k;const d=D[k];
  tabs.forEach(b=>{const on=b.dataset.key===k;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;});
  $('fascicolo').setAttribute('aria-labelledby','tab-'+k);
- $('stamp').textContent='DETTAGLIO '+d.n+' / '+({heritage:'750 HERITAGE',corsa:'750 S CORSA',arc:'ARC'})[model];$('titolo').textContent=d.t;$('descrizione').textContent=d.p;
+ $('stamp').textContent=tr('DETTAGLIO ')+d.n+' / '+({heritage:'750 HERITAGE',corsa:'750 S CORSA',arc:'ARC'})[model];$('titolo').textContent=d.t;$('descrizione').textContent=d.p;
  $('nota').textContent=d.note;
  const idx=Object.keys(D).indexOf(k), def=palettes[model][variant].colors[idx];
  const opt=[...new Set([def,palettes[model][1-variant].colors[idx],...extraFinishes[model][k]])];
@@ -165,7 +168,7 @@ function render(k,animate=true){
 tabs.forEach(b=>b.addEventListener('click',()=>render(b.dataset.key)));
 document.querySelector('.tabs').addEventListener('keydown',e=>{const i=tabs.indexOf(e.target);if(i<0)return;const j=e.key==='Home'?0:e.key==='End'?tabs.length-1:e.key==='ArrowRight'?(i+1)%tabs.length:e.key==='ArrowLeft'?(i+tabs.length-1)%tabs.length:null;if(j===null)return;e.preventDefault();tabs[j].focus();render(tabs[j].dataset.key)});
 $('ingrandisci').addEventListener('click',()=>{const z=$('zoom');$('zoom-img').innerHTML=currentView==='materiale'?materialPhoto('zoom-main-material-'+active):carPhoto(active,'zoom');if(typeof z.showModal==='function')z.showModal();});
-$('copia').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('riepilogo').textContent);$('esito').textContent='Abbinamento copiato.'}catch{$('esito').textContent='La copia non è disponibile qui. Puoi selezionare il riepilogo sopra.'}});
+$('copia').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('riepilogo').textContent);$('esito').textContent=tr('Abbinamento copiato.')}catch{$('esito').textContent=tr('La copia non è disponibile qui. Puoi selezionare il riepilogo sopra.')}});
 
 const stillPhoto='atelier-banco-boutique.webp';
 const photoZones={
@@ -248,7 +251,7 @@ const productZone={
  glove:'<path d="M24 632Q31 584 65 529L130 421L211 314L308 230Q333 207 350 226Q367 240 350 264L412 215Q451 190 478 219Q497 232 481 255L466 275L501 258Q530 242 542 271Q549 286 520 317L486 353Q484 388 455 424L399 508L331 587L264 706Q232 739 171 711L46 672Z M214 803Q217 774 249 729L303 644L366 538L428 427L528 346Q559 315 584 336Q610 351 589 386L579 409L602 382Q620 348 647 357Q680 361 677 390Q672 415 657 444L629 490L675 442Q699 421 722 436Q739 451 725 477L711 502Q741 475 751 489Q761 506 742 541L703 610L655 683L566 788L474 907Q447 945 409 935L272 878Q217 851 214 803Z"/>'
 };
 function productPhoto(k,color){
- return tintedPhoto('bout-'+k,stillPhoto,1536,1024,(k==='cap'?'768':'0')+' 0 768 1024',productZone[k],color,k==='cap'?'Cappello in tweed sul tavolo in noce':'Guanti da guida in pelle sul tavolo in noce','',.44);
+ return tintedPhoto('bout-'+k,stillPhoto,1536,1024,(k==='cap'?'768':'0')+' 0 768 1024',productZone[k],color,k==='cap'?tr('Cappello in tweed sul tavolo in noce'):tr('Guanti da guida in pelle sul tavolo in noce'),'',.44);
 }
 D.capote.colors.push(['Grigio argento','#a1a1a4'],['Tabacco scuro','#513524']);
 D.sedili.colors.push(['Vinaccia','#512d35']);
@@ -289,7 +292,7 @@ function syncBoutique(){
   $(k+'-finish').textContent=p[k][3];
  }
  const s=state.trolley,t=$('boutique-trolley');
- $('trolley-finish').textContent=D.trolley.colors[s.color][0]+' · '+(s.form===0?p.trimName.replace('fascia','cuciture'):p.trimName.replace('cuciture','fascia'));
+ $('trolley-finish').textContent=D.trolley.colors[s.color][0]+' · '+(s.form===0?p.trimName.replace(tr('fascia'),tr('cuciture')):p.trimName.replace(tr('cuciture'),tr('fascia')));
 
  t.innerHTML=carPhoto('trolley','bt-trolley');
  $('boutique-name').textContent=p.name;
@@ -343,7 +346,7 @@ function materialPhoto(tag){
 function syncMaterial(){
  const d=materialSheets[active],fin=D[active].colors[state[active].color];
  const [style,fit]=d.variants[model];
- $('material-kicker').textContent='SCHEDA '+D[active].n+' · '+palettes[model][variant].name;
+ $('material-kicker').textContent=tr('SCHEDA ')+D[active].n+' · '+palettes[model][variant].name;
  $('material-title').textContent=d.title;$('material-base').textContent=d.base;
  $('material-finish').textContent=fin[0];$('material-chip').style.setProperty('--tone',fin[1]);
  $('material-style').textContent=style;$('material-fit').textContent=fit;$('material-checks').textContent=d.checks;
@@ -359,6 +362,7 @@ $('material-enlarge').addEventListener('click',()=>{
  const z=$('zoom');$('zoom-img').innerHTML=materialPhoto('material-zoom-'+active);if(typeof z.showModal==='function')z.showModal();
 });
 
+[D,palettes,materialSheets,alternateMaterial].forEach(localize);
 const p=new URLSearchParams(location.search).get('modello');
 applyPreset(Object.hasOwn(palettes,p)?p:'heritage');
 </script>
