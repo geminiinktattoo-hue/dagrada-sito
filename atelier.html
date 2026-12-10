@@ -170,8 +170,57 @@ function matrixTint(hex,strength=.84){
  const c=hex.slice(1).match(/../g).map(x=>parseInt(x,16)/255);
  return c.map(v=>[.2126*(.52+v*.92),.7152*(.52+v*.92),.0722*(.52+v*.92),0,(v-.43)*.13].map(x=>x.toFixed(5)).join(' ')).join(' ')+' 0 0 0 '+strength+' 0';
 }
+const paintJobs=new Map(),sourceImages=new Map(),previewCache=new Map();
+function sourceImage(href){
+ if(!sourceImages.has(href))sourceImages.set(href,new Promise((resolve,reject)=>{
+  const i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src=href;
+ }));
+ return sourceImages.get(href);
+}
+function rgbPreview(href,w,h,zones,hex,strength,tag){
+ const ticket=Symbol(tag);paintJobs.set(tag,ticket);
+ const key=tag+'/'+hex;
+ const deliver=url=>{
+  if(paintJobs.get(tag)!==ticket)return;
+  const layer=document.getElementById('photo-layer-'+tag);
+  if(!layer)return;
+  layer.setAttribute('href',url);
+  layer.closest('svg').setAttribute('data-painted','true');
+ };
+ if(previewCache.has(key)){queueMicrotask(()=>deliver(previewCache.get(key)));return;}
+ if(typeof Path2D!=='function')return;
+ sourceImage(href).then(im=>{
+  if(paintJobs.get(tag)!==ticket)return;
+  const canvas=document.createElement('canvas'),mask=document.createElement('canvas');
+  canvas.width=mask.width=im.naturalWidth;canvas.height=mask.height=im.naturalHeight;
+  const cx=canvas.getContext('2d',{willReadFrequently:true}), mx=mask.getContext('2d');
+  if(!cx||!mx)return;
+  mx.scale(canvas.width/w,canvas.height/h);mx.fillStyle='#fff';
+  for(const path of zones.matchAll(/<path d="([^"]+)"/g))mx.fill(new Path2D(path[1]));
+  cx.drawImage(im,0,0);
+  const v=cx.getImageData(0,0,canvas.width,canvas.height),raw=v.data,area=mx.getImageData(0,0,mask.width,mask.height).data;
+  const c=hex.slice(1).match(/../g).map(x=>parseInt(x,16));
+  for(let i=0;i<raw.length;i+=4){
+   const alpha=(area[i+3]/255)*strength;
+   if(!alpha){raw[i+3]=0;continue;}
+   const l=(.2126*raw[i]+.7152*raw[i+1]+.0722*raw[i+2]);
+   for(let j=0;j<3;j++){
+    const target=Math.min(255,Math.max(0,c[j]*(.24+.92*l/120)+(l-54)*.35));
+    raw[i+j]=Math.round(target);
+   }
+   raw[i+3]=Math.round(alpha*255);
+  }
+  cx.putImageData(v,0,0);
+  const result=canvas.toDataURL('image/png');
+  if(previewCache.size>40)previewCache.clear();
+  previewCache.set(key,result);
+  deliver(result);
+ }).catch(()=>{});
+}
 function tintedPhoto(tag,href,w,h,view,zones,hex,label,scale='',strength=.84){
- return '<svg class="photo-svg" role="img" aria-label="'+label.replace(/"/g,'&quot;')+'" viewBox="'+view+'" xmlns="http://www.w3.org/2000/svg"><defs><image id="image-'+tag+'" href="'+href+'" width="'+w+'" height="'+h+'" preserveAspectRatio="none"/><clipPath id="clip-'+tag+'"><g '+scale+'>'+zones+'</g></clipPath><filter id="tint-'+tag+'" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="'+matrixTint(hex,strength)+'"/></filter></defs><use href="#image-'+tag+'"/><g clip-path="url(#clip-'+tag+')"><use href="#image-'+tag+'" filter="url(#tint-'+tag+')"/></g></svg>';
+ rgbPreview(href,w,h,zones,hex,strength,tag+(tag==='main'||tag==='zoom'?'-'+active:''));
+ const layer=tag+(tag==='main'||tag==='zoom'?'-'+active:'');
+ return '<svg class="photo-svg" role="img" aria-label="'+label.replace(/"/g,'&quot;')+'" viewBox="'+view+'" xmlns="http://www.w3.org/2000/svg"><defs><image id="image-'+tag+'" href="'+href+'" width="'+w+'" height="'+h+'" preserveAspectRatio="none"/><filter id="tint-'+tag+'"><feColorMatrix type="matrix" values="'+matrixTint(hex,strength)+'"/></filter></defs><use href="#image-'+tag+'"/><image id="photo-layer-'+layer+'" width="'+w+'" height="'+h+'" preserveAspectRatio="none"/><g></g></svg>';
 }
 function carPhoto(k,tag){
  const [w,h,zone]=photoZones[k],d=D[k],fin=d.colors[state[k].color];
